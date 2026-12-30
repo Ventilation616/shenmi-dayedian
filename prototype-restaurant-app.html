@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>寻味 · 交互原型</title>
+<style>
+:root{
+  --primary:#FF5A3C;
+  --primary-soft:#FFF1EC;
+  --bg:#F7F5F2;
+  --card:#FFFFFF;
+  --text:#26221E;
+  --text2:#8A8177;
+  --line:#EDE8E2;
+  --star:#FFB020;
+  --green:#3BA272;
+  --green-soft:#E8F5EE;
+  --blue:#2F6FE4;
+  --blue-soft:#EAF1FD;
+  --r-lg:16px;
+  --r-md:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#ECE9E4;min-height:100vh;
+  font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  display:flex;align-items:flex-start;justify-content:center;padding:40px 16px 60px;
+}
+.side{max-width:340px;margin-right:48px;padding-top:80px;}
+.side h1{font-size:22px;font-weight:700;}
+.side p{font-size:13px;color:var(--text2);line-height:1.8;margin-top:12px;}
+.side .flow{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;font-size:13px;line-height:2;}
+.side .flow b{color:var(--primary);}
+.phone{
+  width:390px;height:844px;background:var(--bg);position:relative;
+  border:10px solid #1B1815;border-radius:44px;overflow:hidden;flex-shrink:0;
+  box-shadow:0 24px 48px rgba(30,25,20,.18);
+}
+.statusbar{
+  height:44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;font-size:13px;font-weight:600;position:relative;z-index:20;flex-shrink:0;
+}
+.statusbar.light{color:#fff;}
+.statusbar .icons{display:flex;gap:5px;align-items:center;}
+.homebar{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  width:134px;height:5px;border-radius:3px;background:#1B1815;opacity:.85;z-index:60;pointer-events:none;
+}
+.homebar.light{background:#fff;}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg);}
+.scr.active{display:flex;animation:in .22s ease;}
+@keyframes in{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* 登录 */
+.login-wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:90px 32px 0;}
+.login-logo{
+  width:88px;height:88px;border-radius:26px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  box-shadow:0 10px 24px rgba(255,90,60,.35);
+}
+.login-title{font-size:26px;font-weight:700;margin-top:20px;}
+.login-sub{font-size:13px;color:var(--text2);margin-top:6px;}
+.login-form{width:100%;margin-top:34px;}
+.login-field{
+  width:100%;height:50px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);display:flex;align-items:center;padding:0 16px;
+  font-size:14px;margin-bottom:12px;gap:10px;
+}
+.login-field input{border:none;outline:none;background:none;font-size:14px;flex:1;font-family:inherit;color:var(--text);}
+.login-field .code-btn{font-size:13px;color:var(--primary);font-weight:600;cursor:pointer;flex-shrink:0;}
+.btn-primary{
+  width:100%;height:50px;border-radius:25px;background:var(--primary);color:#fff;
+  font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  border:none;cursor:pointer;font-family:inherit;
+  box-shadow:0 6px 14px rgba(255,90,60,.35);transition:.15s;
+}
+.btn-primary:active{transform:scale(.97);}
+.login-wx{
+  width:100%;height:48px;border-radius:24px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;
+  margin-top:14px;cursor:pointer;transition:.15s;
+}
+.login-wx:active{background:var(--bg);}
+.login-foot{font-size:11px;color:var(--text2);margin-top:auto;margin-bottom:44px;text-align:center;line-height:1.7;}
+
+/* 首页 */
+.home-top{padding:4px 20px 0;flex-shrink:0;}
+.home-title{font-size:24px;font-weight:700;}
+.home-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.searchbar{
+  margin-top:12px;height:42px;background:var(--card);border:1px solid var(--line);
+  border-radius:21px;display:flex;align-items:center;padding:0 14px;gap:8px;
+  color:var(--text2);font-size:14px;
+}
+.chips{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:2px;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{
+  height:32px;padding:0 14px;border-radius:16px;font-size:13px;white-space:nowrap;
+  background:var(--card);border:1px solid var(--line);color:var(--text2);
+  display:flex;align-items:center;cursor:pointer;transition:.15s;user-select:none;
+}
+.chip.on{background:var(--text);color:#fff;border-color:var(--text);}
+.rest-list{padding:14px 20px 16px;display:flex;flex-direction:column;gap:12px;}
+.rest-card{
+  background:var(--card);border-radius:var(--r-lg);padding:12px;
+  display:flex;gap:12px;border:1px solid var(--line);cursor:pointer;transition:.15s;
+}
+.rest-card:active{transform:scale(.98);}
+.rest-img{width:76px;height:76px;border-radius:var(--r-md);flex-shrink:0;position:relative;}
+.rest-img .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.g1{background:linear-gradient(135deg,#FFD9C9,#FFAB8F);}
+.g2{background:linear-gradient(135deg,#FFE9B8,#FFC95C);}
+.g3{background:linear-gradient(135deg,#D8F3E3,#9FDCC0);}
+.g4{background:linear-gradient(135deg,#DCE7FF,#AFC6F5);}
+.rest-body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.rest-name-row{display:flex;align-items:center;gap:6px;}
+.rest-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wanna{font-size:10px;color:var(--primary);background:var(--primary-soft);border-radius:4px;padding:1px 6px;flex-shrink:0;font-weight:600;}
+.stars{display:flex;align-items:center;gap:2px;margin-top:4px;}
+.star{width:13px;height:13px;fill:var(--star);}
+.score{font-size:13px;font-weight:700;color:#E8890C;margin-left:4px;}
+.price{font-size:12px;color:var(--text2);margin-left:auto;}
+.rest-tags{display:flex;gap:6px;margin-top:6px;overflow:hidden;}
+.ttag{font-size:11px;color:var(--text2);background:var(--bg);border-radius:4px;padding:2px 7px;white-space:nowrap;}
+.rest-addr{font-size:12px;color:var(--text2);margin-top:auto;display:flex;align-items:center;gap:4px;}
+.dist{margin-left:auto;color:var(--blue);font-weight:600;}
+.empty{padding:70px 0;text-align:center;color:var(--text2);}
+.empty .e{font-size:44px;}
+.empty p{font-size:13px;margin-top:12px;line-height:1.8;}
+.tabbar{
+  height:78px;background:var(--card);border-top:1px solid var(--line);
+  display:flex;align-items:flex-start;padding-top:10px;flex-shrink:0;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--text2);cursor:pointer;background:none;border:none;font-family:inherit;}
+.tab.on{color:var(--primary);font-weight:600;}
+.tab svg{width:24px;height:24px;}
+.tab-add{
+  width:48px;height:48px;border-radius:50%;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;margin-top:-16px;
+  box-shadow:0 6px 14px rgba(255,90,60,.4);
+}
+
+/* 详情 */
+.hero{height:230px;position:relative;flex-shrink:0;}
+.hero .ph{position:absolute;inset:0;}
+.hero .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.backbtn{
+  position:absolute;top:14px;left:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer;border:none;
+}
+.collectbtn{
+  position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:4;cursor:pointer;border:none;
+}
+.detail-head{
+  background:var(--bg);margin-top:-24px;border-radius:24px 24px 0 0;position:relative;z-index:3;
+  padding:18px 20px 0;
+}
+.dname{font-size:21px;font-weight:700;}
+.dsub{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.dscore{font-size:15px;font-weight:700;color:#E8890C;}
+.dprice{font-size:13px;color:var(--text2);}
+.dstatus{font-size:11px;color:var(--green);background:var(--green-soft);border-radius:4px;padding:2px 7px;font-weight:600;}
+.group-strip{display:flex;align-items:center;gap:6px;margin-top:10px;}
+.gs-avatars{display:flex;}
+.gs-avatars .avatar{width:22px;height:22px;font-size:10px;border:2px solid var(--bg);margin-left:-6px;}
+.gs-avatars .avatar:first-child{margin-left:0;}
+.gs-text{font-size:11px;color:var(--text2);margin-left:4px;}
+.avatar{border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0;}
+.rate-break{display:flex;gap:8px;margin-top:14px;}
+.rb{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;}
+.rb .k{font-size:11px;color:var(--text2);}
+.rb .v{font-size:16px;font-weight:700;margin-top:2px;}
+.rb .v small{font-size:10px;color:var(--text2);font-weight:400;}
+.note-card{
+  margin-top:12px;background:var(--primary-soft);border-radius:var(--r-md);padding:12px 14px;
+}
+.note-card .nk{font-size:12px;font-weight:600;color:var(--primary);display:flex;align-items:center;gap:6px;}
+.note-card .pub{font-size:10px;color:var(--text2);font-weight:400;background:#fff;border-radius:4px;padding:1px 6px;}
+.note-card .nt{font-size:13px;color:#5A4A42;line-height:1.7;margin-top:6px;}
+.mapbox{margin-top:12px;height:110px;border-radius:var(--r-md);overflow:hidden;position:relative;background:#E9EFE6;cursor:pointer;}
+.map-road{position:absolute;background:#fff;}
+.map-road.h1{top:26px;left:0;right:0;height:10px;}
+.map-road.h2{top:78px;left:0;right:0;height:6px;}
+.map-road.v1{left:70px;top:0;bottom:0;width:10px;}
+.map-road.v2{left:250px;top:0;bottom:0;width:8px;}
+.map-road.river{background:#BBD8F0;top:52px;left:0;right:0;height:8px;}
+.pin{position:absolute;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--primary);border:2px solid #fff;left:50%;top:38px;margin-left:-11px;box-shadow:0 3px 6px rgba(0,0,0,.25);}
+.pin.me{background:var(--blue);left:120px;top:70px;width:14px;height:14px;margin-left:0;border-radius:50%;}
+.map-nav{
+  position:absolute;right:10px;bottom:10px;height:30px;padding:0 12px;border-radius:15px;
+  background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;gap:4px;
+}
+.addr-text{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-top:8px;}
+.section-t{font-size:15px;font-weight:700;margin-top:16px;display:flex;align-items:baseline;}
+.section-t .more{margin-left:auto;font-size:12px;color:var(--text2);font-weight:400;}
+.intro{font-size:13px;color:var(--text2);line-height:1.7;margin-top:8px;}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-top:10px;}
+.rv-head{display:flex;align-items:center;gap:8px;}
+.rv-name{font-size:13px;font-weight:600;}
+.rv-stars{margin-left:auto;display:flex;gap:2px;}
+.rv-stars .star{width:11px;height:11px;}
+.rv-text{font-size:13px;color:#4A443D;line-height:1.6;margin-top:8px;}
+.rv-meta{font-size:11px;color:var(--text2);margin-top:6px;display:flex;gap:12px;}
+.action-bar{
+  height:80px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+}
+.act-icon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--text2);cursor:pointer;background:none;border:none;font-family:inherit;}
+.act-icon svg{width:22px;height:22px;}
+.btn-rate{
+  flex:1;height:46px;border-radius:23px;background:var(--primary);color:#fff;
+  font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 6px 14px rgba(255,90,60,.35);cursor:pointer;border:none;font-family:inherit;
+}
+.btn-rate:active{transform:scale(.97);}
+
+/* 导入 */
+.nav-head{padding:10px 20px 0;display:flex;align-items:center;flex-shrink:0;}
+.nav-head .title{font-size:18px;font-weight:700;margin-left:8px;}
+.icon-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;border:none;}
+.link-box{
+  margin:14px 20px 0;background:var(--card);border:1.5px dashed #C9C2B8;
+  border-radius:var(--r-md);padding:12px 14px;
+}
+.link-box textarea{
+  width:100%;border:none;outline:none;resize:none;background:none;font-family:inherit;
+  font-size:12px;color:var(--text);line-height:1.7;height:56px;
+}
+.link-box textarea::placeholder{color:#C4BDB3;}
+.link-hint{font-size:11px;color:var(--text2);margin-top:4px;display:flex;align-items:center;gap:4px;}
+.btn-detect{
+  margin:10px 20px 0;height:40px;border-radius:20px;background:var(--blue);color:#fff;
+  font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;font-family:inherit;transition:.15s;
+}
+.btn-detect:active{transform:scale(.97);}
+.poi-result{
+  margin:12px 20px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:12px 14px;display:none;align-items:center;gap:10px;
+}
+.poi-result.show{display:flex;animation:in .2s ease;}
+.poi-check{width:20px;height:20px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.poi-name{font-size:14px;font-weight:600;}
+.poi-addr{font-size:12px;color:var(--text2);margin-top:2px;}
+.form{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px;}
+.f-label{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;}
+.f-label .opt{font-size:11px;color:var(--text2);font-weight:400;margin-left:4px;}
+.tag-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.pick{
+  height:32px;padding:0 14px;border-radius:16px;font-size:13px;background:var(--card);
+  border:1px solid var(--line);color:var(--text2);display:flex;align-items:center;cursor:pointer;transition:.15s;user-select:none;
+}
+.pick.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:600;}
+.note-box{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;
+}
+.note-box textarea{
+  width:100%;border:none;outline:none;resize:none;background:none;font-family:inherit;
+  font-size:13px;color:var(--text);line-height:1.6;height:52px;
+}
+.note-box textarea::placeholder{color:#C4BDB3;}
+.bottom-fixed{padding:0 20px 30px;flex-shrink:0;}
+
+/* 我的 */
+.me-head{padding:14px 20px 0;display:flex;align-items:center;gap:14px;}
+.me-avatar{
+  width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#FF8A5C,#E85B3A);
+  color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.me-name{font-size:19px;font-weight:700;}
+.me-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.stat-row{display:flex;gap:10px;margin:16px 20px 0;}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 0;text-align:center;}
+.stat .n{font-size:20px;font-weight:700;}
+.stat .k{font-size:11px;color:var(--text2);margin-top:2px;}
+.my-review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin:10px 20px 0;padding:12px;cursor:pointer;transition:.15s;}
+.my-review:active{transform:scale(.98);}
+.mr-rest{display:flex;align-items:center;gap:10px;}
+.mr-img{width:44px;height:44px;border-radius:var(--r-md);position:relative;}
+.mr-img .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.mr-name{font-size:14px;font-weight:600;}
+.mr-time{font-size:11px;color:var(--text2);margin-left:auto;}
+.mr-text{font-size:13px;color:#4A443D;line-height:1.6;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.menu-list{margin:14px 20px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;}
+.menu-item{height:50px;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:14px;border-bottom:1px solid var(--line);}
+.menu-item:last-child{border-bottom:none;}
+.mi-arrow{margin-left:auto;color:#C4BDB3;}
+
+/* 定位选择 */
+.loc-row{
+  margin-top:10px;height:36px;display:flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:600;cursor:pointer;user-select:none;
+}
+.loc-item{
+  height:52px;display:flex;align-items:center;font-size:15px;cursor:pointer;
+  border-bottom:1px solid var(--line);
+}
+.loc-item:last-child{border-bottom:none;}
+
+/* 弹层 */
+.overlay{
+  position:absolute;inset:0;background:rgba(20,16,12,.45);z-index:40;
+  display:none;align-items:flex-end;
+}
+.overlay.show{display:flex;animation:fade .18s ease;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+.sheet{
+  width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:20px 24px 36px;
+  animation:up .22s ease;
+}
+@keyframes up{from{transform:translateY(60px);opacity:0;}to{transform:none;opacity:1;}}
+.sheet-title{font-size:17px;font-weight:700;text-align:center;}
+.sheet-sub{font-size:12px;color:var(--text2);text-align:center;margin-top:4px;}
+.rate-lines{margin-top:18px;display:flex;flex-direction:column;gap:14px;}
+.rate-line{display:flex;align-items:center;gap:12px;}
+.rate-line .k{font-size:14px;width:38px;}
+.rate-line input[type=range]{flex:1;accent-color:var(--primary);height:28px;}
+.rate-line .num{font-size:14px;font-weight:700;color:var(--primary);width:30px;text-align:right;}
+.sheet textarea{
+  width:100%;margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px;font-family:inherit;font-size:13px;line-height:1.6;resize:none;height:84px;outline:none;
+}
+.sheet textarea::placeholder{color:#C4BDB3;}
+.toast{
+  position:absolute;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);
+  background:rgba(30,26,22,.92);color:#fff;font-size:13px;padding:10px 18px;border-radius:20px;
+  z-index:50;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <h1>寻味 · 交互原型</h1>
+  <p>共享店单池 · 高德链接导入 · 全员评分评价。这个页面里的东西是真的能点的。</p>
+  <div class="flow">
+    <b>体验流程</b><br>
+    1. 点「登录 / 注册」进入<br>
+    2. 首页点任意店卡 → 看详情<br>
+    3. 详情页点「写评价」→ 拖滑条打分<br>
+    4. 底栏 + → 粘贴高德链接导入新店<br>
+    5. 首页点定位可切换，列表按距离排序
+  </div>
+</div>
+
+<div class="phone" id="phone">
+  <div class="statusbar" id="sbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="currentColor"/><rect x="23" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg></div></div>
+  <div class="homebar" id="hbar"></div>
+
+  <!-- 登录 -->
+  <div class="scr active" id="scr-login">
+    <div class="login-wrap">
+      <div class="login-logo">🍜</div>
+      <div class="login-title">寻味</div>
+      <div class="login-sub">和好友一起攒一份私藏店单</div>
+      <div class="login-form">
+        <div class="login-field">
+          <span style="color:#C4BDB3;">账号</span>
+          <input id="login-user" placeholder="用户名">
+        </div>
+        <div class="login-field">
+          <span style="color:#C4BDB3;">密码</span>
+          <input id="login-pass" type="password" placeholder="密码">
+        </div>
+        <button class="btn-primary" onclick="doLogin()">登录 / 注册</button>
+      </div>
+      <div class="login-foot">登录即代表同意《用户协议》与《隐私政策》<br>没有账号？验证通过后自动注册</div>
+    </div>
+  </div>
+
+  <!-- 首页 -->
+  <div class="scr" id="scr-home">
+    <div class="home-top">
+      <div class="home-title">寻味</div>
+      <div class="home-sub" id="home-sub"></div>
+      <div class="searchbar" onclick="toast('搜索功能演示版暂未接入')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        搜索店名 / 菜系 / 地址
+      </div>
+      <div class="loc-row" onclick="openLoc()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span id="loc-name">大学城</span>
+        <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        <span style="margin-left:auto;font-size:11px;color:var(--text2);font-weight:400;">按距离由近到远</span>
+      </div>
+    </div>
+    <div class="scroll"><div class="rest-list" id="rest-list"></div></div>
+    <div class="tabbar">
+      <button class="tab on" onclick="show('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        首页
+      </button>
+      <button class="tab" onclick="toast('地图页待接高德 JS API，原型先做列表')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        地图
+      </button>
+      <button class="tab" onclick="show('import')"><div class="tab-add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></button>
+      <button class="tab" onclick="show('me')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        我的
+      </button>
+    </div>
+  </div>
+
+  <!-- 详情 -->
+  <div class="scr" id="scr-detail">
+    <div class="statusbar light" style="position:absolute;top:0;left:0;right:0;z-index:10;"><span>9:41</span></div>
+    <div class="hero">
+      <div class="ph" id="d-hero"></div>
+      <div class="emoji" id="d-emoji">🍲</div>
+      <button class="backbtn" onclick="show('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div class="scroll">
+      <div class="detail-head" id="d-head"></div>
+      <div style="padding:0 20px 20px;" id="d-body"></div>
+    </div>
+    <div class="action-bar">
+      <button class="btn-rate" onclick="openRate()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+        写评价
+      </button>
+    </div>
+  </div>
+
+  <!-- 导入 -->
+  <div class="scr" id="scr-import">
+    <div class="nav-head">
+      <button class="icon-btn" onclick="show('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="title">导入饭店</div>
+    </div>
+    <div class="scroll">
+      <div class="link-box">
+        <textarea id="imp-link" placeholder="粘贴高德地图分享链接…&#10;示例：【高德地图】老谢龙虾·蒜蓉大虾 https://s.amap.com/8xKf2mG"></textarea>
+        <div class="link-hint">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.1"/></svg>
+        在高德地图 App 里点「分享 → 复制链接」，再粘贴到这里
+        </div>
+      </div>
+      <button class="btn-detect" onclick="detectLink()">识别链接</button>
+      <div class="poi-result" id="imp-result">
+        <div class="poi-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <div style="flex:1;min-width:0;">
+          <div class="poi-name" id="imp-name"></div>
+          <div class="poi-addr" id="imp-addr"></div>
+        </div>
+        <span style="font-size:12px;color:var(--green);font-weight:600;">已识别</span>
+      </div>
+      <div class="form">
+        <div>
+          <div class="f-label">简介</div>
+          <div class="note-box">
+            <textarea id="imp-intro" placeholder="介绍一下这家店，导入后会展示在详情页"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-fixed"><button class="btn-primary" onclick="doImport()">导入到店单</button></div>
+  </div>
+
+  <!-- 我的 -->
+  <div class="scr" id="scr-me">
+    <div class="scroll">
+      <div class="me-head">
+        <div class="me-avatar">主</div>
+        <div>
+          <div class="me-name">主人</div>
+          <div class="me-sub" id="me-sub"></div>
+        </div>
+      </div>
+      <div class="stat-row" id="me-stats"></div>
+      <div class="section-t" style="margin:16px 20px 0;">我的评价</div>
+      <div id="me-reviews"></div>
+      <div class="menu-list">
+        <div class="menu-item" onclick="toast('地图足迹待接高德 JS API')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          我的足迹地图
+          <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="menu-item" onclick="toast('演示版暂未开放')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12"/></svg>
+          设置
+          <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar">
+      <button class="tab" onclick="show('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        首页
+      </button>
+      <button class="tab" onclick="toast('地图页待接高德 JS API，原型先做列表')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        地图
+      </button>
+      <button class="tab" onclick="show('import')"><div class="tab-add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></button>
+      <button class="tab on" onclick="show('me')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        我的
+      </button>
+    </div>
+  </div>
+
+  <!-- 定位选择弹层 -->
+  <div class="overlay" id="ov-loc">
+    <div class="sheet" style="padding-bottom:24px;">
+      <div class="sheet-title">选择定位</div>
+      <div style="font-size:12px;color:var(--text2);text-align:center;margin-top:4px;">切换后列表按所选定位由近到远排序</div>
+      <div style="margin-top:10px;" id="loc-list"></div>
+    </div>
+  </div>
+
+  <!-- 写评价弹层 -->
+  <div class="overlay" id="ov-rate">
+    <div class="sheet">
+      <div class="sheet-title">给「<span id="rate-name"></span>」写评价</div>
+      <div class="sheet-sub">评价全员可见 · 拖动滑条打分</div>
+      <div class="rate-lines">
+        <div class="rate-line"><span class="k">味道</span><input type="range" min="1" max="5" step="0.5" value="4.5" oninput="rateInput(this)"><span class="num" id="rn0">4.5</span></div>
+        <div class="rate-line"><span class="k">环境</span><input type="range" min="1" max="5" step="0.5" value="4" oninput="rateInput(this)"><span class="num" id="rn1">4.0</span></div>
+        <div class="rate-line"><span class="k">服务</span><input type="range" min="1" max="5" step="0.5" value="4" oninput="rateInput(this)"><span class="num" id="rn2">4.0</span></div>
+      </div>
+      <textarea id="rate-text" placeholder="说说这道菜、这家店的体验…"></textarea>
+      <button class="btn-primary" style="margin-top:16px;" onclick="submitRate()">发布评价</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+var USERS = {
+  feng:{n:'小锋', c:'#E85B3A', ch:'锋'},
+  jie:{n:'阿杰', c:'#2F6FE4', ch:'杰'},
+  me:{n:'主人', c:'#3BA272', ch:'主'}
+};
+var LOCATIONS = ['大学城', '政务区', '滨湖新区', '经开区'];
+var curLoc = '大学城';
+var pool = [
+  {id:1, name:'老谢龙虾·蒜蓉大虾', emoji:'🍲', g:'g1', price:'¥128/人',
+   tags:['小龙虾','夜宵','朋友聚餐'], addr:'合肥市蜀山区大学城商业街B座1层',
+   dists:{'大学城':2.3,'政务区':8.5,'滨湖新区':12.4,'经开区':6.8},
+   visited:true, importedBy:'feng', date:'2026-08-12',
+   intro:'藏在大学城的老牌龙虾店，蒜蓉味是招牌，虾个头大、肉质弹。下午五点开门经常排队，建议错峰去。啤酒第二瓶半价。',
+   reviews:[
+     {u:'feng', t:'蒜蓉yyds，一人干了两斤！就是等位等了四十分钟，建议提前取号。', s:[5,4,4], time:'3 天前'},
+     {u:'jie', t:'味道没得说，但环境一般，夏天露天位有点热。人均比想象中贵一点。', s:[5,3,4], time:'1 周前'}
+   ]},
+  {id:2, name:'鮨心·怀石料理', emoji:'🍣', g:'g2', price:'¥368/人',
+   tags:['日料','omakase','约会'], addr:'合肥市政务区银泰城 4F',
+   dists:{'大学城':5.1,'政务区':1.2,'滨湖新区':9.6,'经开区':7.3},
+   visited:true, importedBy:'jie', date:'2026-09-02',
+   intro:'政务区环境最好的日料，师傅是东京回来的，金枪鱼大腹是招牌，预算充足直接上 omakase。',
+   reviews:[
+     {u:'jie', t:'金枪鱼大腹绝了，师傅现切。预算充足的话直接上 omakase。', s:[5,5,4], time:'1 周前'}
+   ]},
+  {id:3, name:'巷子口家常菜', emoji:'🥘', g:'g3', price:'¥56/人',
+   tags:['徽菜','下饭','性价比'], addr:'合肥市蜀山区潜山路与望江西路交口',
+   dists:{'大学城':0.8,'政务区':7.9,'滨湖新区':13.5,'经开区':5.2},
+   visited:false, importedBy:'me', date:'2026-12-20',
+   intro:'开在巷子口的家常菜馆，徽菜家常味，红烧肉是招牌，工作日中午人也不少。',
+   reviews:[]}
+];
+var nextId = 4;
+var curId = 0;
+var impParsed = null;
+
+function avg(r){
+  if(!r.reviews.length) return null;
+  var sum = 0, n = 0;
+  r.reviews.forEach(function(v){ sum += (v.s[0]+v.s[1]+v.s[2])/3; n++; });
+  return Math.round(sum/n*10)/10;
+}
+function dimAvg(r, i){
+  if(!r.reviews.length) return null;
+  var sum = 0;
+  r.reviews.forEach(function(v){ sum += v.s[i]; });
+  return Math.round(sum/r.reviews.length*10)/10;
+}
+function starSvg(fill){ return '<svg class="star" viewBox="0 0 24 24" style="'+(fill?'':'opacity:.25')+'"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>'; }
+function starsHtml(sc){
+  var full = Math.round(sc||0), h = '';
+  for(var i=1;i<=5;i++) h += starSvg(i<=full);
+  return h;
+}
+function avatarHtml(uid, size){
+  var u = USERS[uid];
+  return '<div class="avatar" style="background:'+u.c+';width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.42)+'px;">'+u.ch+'</div>';
+}
+
+/* —— 页面切换 —— */
+function show(name){
+  document.querySelectorAll('.scr').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('scr-'+name).classList.add('active');
+  if(name==='home') renderHome();
+  if(name==='me') renderMe();
+  var sb = document.getElementById('sbar'), hb = document.getElementById('hbar');
+  if(name==='detail'){ sb.classList.add('light'); hb.classList.add('light'); }
+  else { sb.classList.remove('light'); hb.classList.remove('light'); }
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+}
+function doLogin(){
+  var u = document.getElementById('login-user').value.trim();
+  var p = document.getElementById('login-pass').value;
+  if(!u){ toast('先输入账号'); return; }
+  if(!p){ toast('先输入密码'); return; }
+  toast('欢迎回来，' + u);
+  show('home');
+}
+
+/* —— 首页 —— */
+function renderHome(){
+  document.getElementById('home-sub').textContent = '你、小锋、阿杰共同维护的店单';
+  document.getElementById('loc-name').textContent = curLoc;
+  var list = pool.slice().sort(function(a,b){ return a.dists[curLoc] - b.dists[curLoc]; });
+  var el = document.getElementById('rest-list');
+  if(!list.length){
+    el.innerHTML = '<div class="empty"><div class="e">🍽️</div><p>店单还是空的<br>点底栏的 + 粘贴高德链接导入第一家</p></div>';
+    return;
+  }
+  var h = '';
+  list.forEach(function(r){
+    var sc = avg(r);
+    var d = r.dists[curLoc];
+    var dTxt = (d == null) ? '未知' : d.toFixed(1) + 'km';
+    h += '<div class="rest-card" onclick="openDetail('+r.id+')">'
+      + '<div class="rest-img '+r.g+'"><div class="emoji">'+r.emoji+'</div></div>'
+      + '<div class="rest-body">'
+      + '<div class="rest-name-row"><div class="rest-name">'+r.name+'</div></div>'
+      + '<div class="stars">'+(sc?starsHtml(sc)+'<span class="score">'+sc.toFixed(1)+'</span>':'<span style="font-size:11px;color:var(--text2);">还没人评过</span>')
+      + '<span class="price">'+r.price+'</span></div>'
+      + '<div class="rest-tags">'+r.tags.slice(0,3).map(function(t){return '<span class="ttag">'+t+'</span>';}).join('')+'</div>'
+      + '<div class="rest-addr">'
+      + '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+      + '<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+r.addr+'</span><span class="dist">'+dTxt+'</span></div>'
+      + '</div></div>';
+  });
+  el.innerHTML = h;
+}
+
+/* —— 详情 —— */
+function openDetail(id){
+  curId = id;
+  renderDetail();
+  show('detail');
+}
+function renderDetail(){
+  var r = pool.filter(function(x){ return x.id===curId; })[0];
+  if(!r) return;
+  document.getElementById('d-hero').style.background = 'linear-gradient(140deg,#FF9A62 0%,#E85B3A 55%,#C43F22 100%)';
+  document.getElementById('d-emoji').textContent = r.emoji;
+  var sc = avg(r);
+  var d = r.dists[curLoc];
+  var dTxt = (d == null) ? '未知' : d.toFixed(1) + 'km';
+  var head = '<div class="dname">'+r.name+'</div>'
+    + '<div class="dsub">'
+    + (sc?'<span class="dscore">'+sc.toFixed(1)+'</span>':'<span class="dscore" style="color:var(--text2);font-size:13px;">暂无评分</span>')
+    + '<span class="dprice">'+r.price+'</span>'
+    + '<span class="dstatus">营业中</span></div>'
+    + '<div class="group-strip"><div class="gs-avatars">'
+    + avatarHtml(r.importedBy, 22)
+    + (r.reviews.length? r.reviews.map(function(v){return avatarHtml(v.u,22);}).join('') : '')
+    + '</div><span class="gs-text">'+USERS[r.importedBy].n+' 导入 · '
+    + (r.reviews.length? r.reviews.length+' 人评过分' : '等你第一个来评') +'</span></div>'
+    + '<div class="rate-break">'
+    + dimBlock('味道', dimAvg(r,0)) + dimBlock('环境', dimAvg(r,1)) + dimBlock('服务', dimAvg(r,2))
+    + '</div>';
+  document.getElementById('d-head').innerHTML = head;
+  var body = ''
+    + '<div class="mapbox" onclick="toast(\'演示版：正式版这里接入高德 JS API\')">'
+    + '<div class="map-road h1"></div><div class="map-road h2"></div><div class="map-road v1"></div><div class="map-road v2"></div><div class="map-road river"></div>'
+    + '<div class="pin me"></div><div class="pin"></div>'
+    + '<div class="map-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>高德导航</div></div>'
+    + '<div class="addr-text">'
+    + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+    + r.addr+' · 距您 '+dTxt+'</div>'
+    + '<div class="section-t">简介<span class="more">'+r.date+' 导入</span></div>'
+    + '<div class="intro">'+r.intro+'</div>'
+    + '<div class="section-t">评价 <span class="more">'+(r.reviews.length? r.reviews.length+' 条 · 全员可见' : '还没有评价')+'</span></div>';
+  if(r.reviews.length){
+    r.reviews.forEach(function(v){
+      body += '<div class="review"><div class="rv-head">'
+        + avatarHtml(v.u, 30)
+        + '<div class="rv-name">'+USERS[v.u].n+'</div>'
+        + '<div class="rv-stars">'+starsHtml((v.s[0]+v.s[1]+v.s[2])/3)+'</div></div>'
+        + '<div class="rv-text">'+v.t+'</div>'
+        + '<div class="rv-meta"><span>'+v.time+'</span><span>味道 '+v.s[0]+' · 环境 '+v.s[1]+' · 服务 '+v.s[2]+'</span></div></div>';
+    });
+  } else {
+    body += '<div class="review" style="text-align:center;color:var(--text2);font-size:13px;padding:20px;">还没有人写过评价<br>去吃过的话，做第一个写评价的人吧</div>';
+  }
+  document.getElementById('d-body').innerHTML = body;
+}
+function dimBlock(k, v){
+  return '<div class="rb"><div class="k">'+k+'</div><div class="v">'+(v? v.toFixed(1)+' <small>/5</small>' : '<small style="font-size:13px;">待评价</small>')+'</div></div>';
+}
+/* —— 写评价 —— */
+function openRate(){
+  var r = pool.filter(function(x){ return x.id===curId; })[0];
+  document.getElementById('rate-name').textContent = r.name;
+  document.getElementById('rate-text').value = '';
+  document.getElementById('ov-rate').classList.add('show');
+}
+function rateInput(el){
+  var i = ['rn0','rn1','rn2'][Array.prototype.indexOf.call(document.querySelectorAll('.rate-line input'), el)];
+  document.getElementById(i).textContent = Number(el.value).toFixed(1);
+}
+function closeOv(){ document.getElementById('ov-rate').classList.remove('show'); }
+function submitRate(){
+  var r = pool.filter(function(x){ return x.id===curId; })[0];
+  var vals = document.querySelectorAll('.rate-line input');
+  var t = document.getElementById('rate-text').value.trim();
+  r.reviews.push({u:'me', t: t || '这家店不错，值得再来。', s:[Number(vals[0].value),Number(vals[1].value),Number(vals[2].value)], time:'刚刚'});
+  r.visited = true;
+  closeOv();
+  renderDetail(); renderHome();
+  toast('评价发布成功，小伙伴都能看到');
+}
+document.getElementById('ov-rate').addEventListener('click', function(e){
+  if(e.target === this) closeOv();
+});
+
+/* —— 定位切换 —— */
+function openLoc(){
+  renderLocList();
+  document.getElementById('ov-loc').classList.add('show');
+}
+function renderLocList(){
+  var h = '';
+  LOCATIONS.forEach(function(l){
+    h += '<div class="loc-item" onclick="pickLoc(\''+l+'\')"><span>'+l+'</span>'
+      + (l===curLoc? '<svg style="margin-left:auto;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2.5"><path d="M4 12.5l5 5L20 6.5"/></svg>' : '')
+      + '</div>';
+  });
+  document.getElementById('loc-list').innerHTML = h;
+}
+function pickLoc(l){
+  curLoc = l;
+  document.getElementById('ov-loc').classList.remove('show');
+  document.getElementById('loc-name').textContent = l;
+  renderHome();
+  toast('已切换定位：' + l);
+}
+document.getElementById('ov-loc').addEventListener('click', function(e){
+  if(e.target === this) this.classList.remove('show');
+});
+
+/* —— 导入 —— */
+function detectLink(){
+  var raw = document.getElementById('imp-link').value.trim();
+  if(!raw){ toast('先粘贴一条高德分享链接'); return; }
+  if(raw.indexOf('amap.com') === -1 && raw.indexOf('高德') === -1){
+    toast('这不像高德链接呢，检查一下');
+    return;
+  }
+  var m = raw.match(/【(.+?)】/);
+  var name = m ? m[1] : '高德新店（请改名）';
+  impParsed = {name:name, addr:'从链接识别的位置 · 合肥市蜀山区'};
+  document.getElementById('imp-name').textContent = impParsed.name;
+  document.getElementById('imp-addr').textContent = impParsed.addr;
+  document.getElementById('imp-result').classList.add('show');
+  toast('识别成功：'+impParsed.name);
+}
+function doImport(){
+  if(!impParsed){ detectLink(); if(!impParsed) return; }
+  var intro = document.getElementById('imp-intro').value.trim() || '导入者还没写简介';
+  pool.push({
+    id:nextId++, name:impParsed.name, emoji:'🍽️', g:'g4', price:'¥--/人',
+    tags:['新导入'], addr:impParsed.addr,
+    dists:{'大学城':4.6,'政务区':6.2,'滨湖新区':10.8,'经开区':5.4},
+    visited:false, importedBy:'me',
+    date:'2026-12-31', intro:intro,
+    reviews:[]
+  });
+  impParsed = null;
+  document.getElementById('imp-link').value = '';
+  document.getElementById('imp-intro').value = '';
+  document.getElementById('imp-result').classList.remove('show');
+  document.getElementById('imp-name').textContent = '';
+  document.getElementById('imp-addr').textContent = '';
+  show('home');
+  toast('导入成功，已经进店单了');
+}
+
+/* —— 我的 —— */
+function renderMe(){
+  var visited = pool.filter(function(r){return r.visited;}).length;
+  var myRv = 0;
+  pool.forEach(function(r){ r.reviews.forEach(function(v){ if(v.u==='me') myRv++; }); });
+  document.getElementById('me-sub').textContent = '寻味 Lv.3 · 与 2 位好友共藏 '+pool.length+' 家店';
+  document.getElementById('me-stats').innerHTML =
+    '<div class="stat"><div class="n">'+pool.length+'</div><div class="k">店单</div></div>'
+    + '<div class="stat"><div class="n">'+visited+'</div><div class="k">去过</div></div>'
+    + '<div class="stat"><div class="n">'+myRv+'</div><div class="k">我的评价</div></div>'
+    + '<div class="stat"><div class="n">2</div><div class="k">好友</div></div>';
+  var mine = [];
+  pool.forEach(function(r){ r.reviews.forEach(function(v){ if(v.u==='me') mine.push({r:r,v:v}); }); });
+  var el = document.getElementById('me-reviews');
+  if(!mine.length){
+    el.innerHTML = '<div class="empty"><p>暂无内容</p></div>';
+    return;
+  }
+  var h = '';
+  mine.forEach(function(m){
+    h += '<div class="my-review" onclick="openDetail('+m.r.id+')">'
+      + '<div class="mr-rest"><div class="mr-img '+m.r.g+'"><div class="emoji">'+m.r.emoji+'</div></div>'
+      + '<div class="mr-name">'+m.r.name+'</div><div class="mr-time">'+m.v.time+'</div></div>'
+      + '<div class="mr-text">'+m.v.t+'</div></div>';
+  });
+  el.innerHTML = h;
+}
+</script>
+</body>
+</html>

@@ -301,6 +301,94 @@ body{
 }
 .loc-item:last-child{border-bottom:none;}
 
+/* 定位选择页（高德样式） */
+.loc-head{display:flex;align-items:center;gap:8px;padding:8px 16px 6px;flex-shrink:0;}
+.loc-search{flex:1;height:40px;border:1.5px solid var(--primary);border-radius:20px;display:flex;align-items:center;padding:0 14px;gap:8px;background:var(--card);}
+.loc-search input{border:none;outline:none;background:none;flex:1;font-size:14px;font-family:inherit;color:var(--text);}
+.loc-search input::placeholder{color:#C4BDB3;}
+.loc-cur{padding:6px 20px 14px;border-bottom:1px solid var(--line);flex-shrink:0;}
+.lc-label{font-size:12px;color:var(--text2);}
+.lc-row{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:15px;font-weight:600;}
+.lc-reloc{margin-left:auto;font-size:13px;color:var(--primary);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;}
+.loc-sec{padding:14px 20px 6px;font-size:12px;color:var(--text2);flex-shrink:0;}
+.loc-body{display:flex;min-height:560px;}
+.loc-rail{width:96px;background:var(--bg);flex-shrink:0;}
+.rail-item{height:48px;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--text);cursor:pointer;}
+.rail-item.on{background:var(--card);color:var(--primary);font-weight:600;}
+
+/* 底部导航（文字式） */
+.txt-tab{
+  background:none;border:none;font-family:inherit;font-size:18px;font-weight:600;
+  color:#9A9287;cursor:pointer;padding:0;transition:.15s;
+}
+.txt-tab.on{color:var(--primary);}
+.plus-pill{
+  width:64px;height:40px;border-radius:20px;background:var(--primary);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 10px rgba(255,90,60,.35);transition:.15s;
+}
+.txt-tab:active .plus-pill{transform:scale(.94);}
+.loc-col{flex:1;overflow-y:auto;background:var(--card);}
+.loc-col.col2{max-width:130px;border-right:1px solid var(--line);background:var(--bg);}
+.col-head{height:48px;display:flex;align-items:center;padding:0 16px;font-size:14px;font-weight:600;color:var(--primary);}
+.col-item{height:48px;display:flex;align-items:center;padding:0 16px;font-size:14px;color:var(--text);cursor:pointer;}
+.col-item.on{color:var(--primary);font-weight:600;}
+.loc-res{padding:0 20px;}
+.res-item{height:50px;display:flex;align-items:center;font-size:14px;border-bottom:1px solid var(--line);cursor:pointer;}
+.res-item small{margin-left:auto;color:var(--text2);font-size:12px;}
+
+/* 详情（点评式） */
+.hero2{height:240px;position:relative;flex-shrink:0;background:#3A3230;}
+.carousel{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;}
+.carousel::-webkit-scrollbar{display:none;}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden;}
+.slide .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.slide img{width:100%;height:100%;object-fit:cover;}
+.album-chip{
+  position:absolute;right:16px;bottom:14px;z-index:5;height:30px;padding:0 12px;
+  border-radius:15px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;
+  display:flex;align-items:center;cursor:pointer;border:none;
+}
+.dp-card{background:var(--card);border-radius:20px 20px 0 0;margin-top:-20px;position:relative;z-index:3;padding:18px 20px 24px;}
+.dp-score-row{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.dp-score-row .score{font-size:17px;}
+.dp-score-row .cnt{font-size:13px;color:var(--text2);}
+.dp-dims{display:flex;gap:14px;margin-top:6px;font-size:13px;color:var(--text2);}
+.dp-dims b{color:#E8890C;font-weight:600;}
+.dp-hour{margin-top:12px;font-size:12px;color:var(--green);font-weight:600;background:var(--green-soft);display:inline-block;border-radius:6px;padding:4px 10px;}
+.dp-addr-row{display:flex;align-items:flex-start;gap:12px;margin-top:14px;}
+.dp-addr{flex:1;font-size:14px;line-height:1.5;}
+.dp-addr .sub{font-size:12px;color:var(--text2);margin-top:4px;}
+.dp-actions{display:flex;gap:18px;flex-shrink:0;}
+.dp-act{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--text2);background:none;border:none;cursor:pointer;font-family:inherit;}
+.dp-act svg{width:22px;height:22px;}
+.dp-intro{margin-top:14px;}
+.dp-intro-t{font-size:14px;font-weight:700;display:flex;align-items:baseline;}
+.dp-intro-t .more{margin-left:auto;font-size:11px;color:var(--text2);font-weight:400;}
+.dp-intro-x{font-size:13px;color:var(--text2);line-height:1.7;margin-top:6px;}
+.dp-tabs{display:flex;gap:26px;margin-top:18px;border-bottom:1px solid var(--line);}
+.dp-tab{background:none;border:none;font-size:15px;font-weight:600;color:var(--text2);padding:10px 0;cursor:pointer;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.dp-tab.on{color:var(--text);border-bottom-color:var(--primary);}
+.dp-pane{padding-top:14px;}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.album-cell{aspect-ratio:1;border-radius:8px;position:relative;overflow:hidden;}
+.album-cell .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.album-cell img,.rv-photo img,.rate-ph img{width:100%;height:100%;object-fit:cover;}
+.rv-photos{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.rv-photo{width:64px;height:64px;border-radius:8px;position:relative;overflow:hidden;}
+.rv-photo .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.rate-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.rate-ph{width:56px;height:56px;border-radius:8px;position:relative;overflow:hidden;}
+.rate-add{
+  width:56px;height:56px;border-radius:8px;border:1.5px dashed #C9C2B8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--text2);font-size:10px;gap:2px;cursor:pointer;background:var(--bg);
+}
+.rate-ph .ph-x{
+  position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;
+  background:rgba(0,0,0,.55);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
 /* 弹层 */
 .overlay{
   position:absolute;inset:0;background:rgba(20,16,12,.45);z-index:40;
@@ -344,7 +432,7 @@ body{
     2. 首页点任意店卡 → 看详情<br>
     3. 详情页点「写评价」→ 拖滑条打分<br>
     4. 底栏 + → 粘贴高德链接导入新店<br>
-    5. 首页点定位可切换，列表按距离排序
+    5. 首页点定位进城市选择页（高德样式），可搜索/切换定位
   </div>
 </div>
 
@@ -382,42 +470,63 @@ body{
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         搜索店名 / 菜系 / 地址
       </div>
-      <div class="loc-row" onclick="openLoc()">
+      <div class="loc-row" onclick="show('loc')">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span id="loc-name">大学城</span>
+        <span id="loc-name">常青棉织厂住宅楼</span>
         <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         <span style="margin-left:auto;font-size:11px;color:var(--text2);font-weight:400;">按距离由近到远</span>
       </div>
     </div>
     <div class="scroll"><div class="rest-list" id="rest-list"></div></div>
-    <div class="tabbar">
-      <button class="tab on" onclick="show('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-        首页
+    <div class="tabbar" style="align-items:center;justify-content:space-between;padding:0 69px 8px;">
+      <button class="txt-tab on" style="flex:none;padding:0;" onclick="show('home')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       </button>
-      <button class="tab" onclick="toast('地图页待接高德 JS API，原型先做列表')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        地图
+      <button class="txt-tab" style="flex:none;padding:0;" onclick="show('import')">
+        <span class="plus-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg></span>
       </button>
-      <button class="tab" onclick="show('import')"><div class="tab-add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></button>
-      <button class="tab" onclick="show('me')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-        我的
+      <button class="txt-tab" style="flex:none;padding:0;" onclick="toast('地图页待接高德 JS API，原型先做列表')">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- 详情 -->
+  <!-- 详情（点评式） -->
   <div class="scr" id="scr-detail">
     <div class="statusbar light" style="position:absolute;top:0;left:0;right:0;z-index:10;"><span>9:41</span></div>
-    <div class="hero">
-      <div class="ph" id="d-hero"></div>
-      <div class="emoji" id="d-emoji">🍲</div>
+    <div class="hero2">
+      <div class="carousel" id="d-carousel" onclick="setDetailTab('album')"></div>
       <button class="backbtn" onclick="show('home')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="album-chip" id="d-album-chip" onclick="setDetailTab('album')">相册 0</button>
     </div>
     <div class="scroll">
-      <div class="detail-head" id="d-head"></div>
-      <div style="padding:0 20px 20px;" id="d-body"></div>
+      <div class="dp-card">
+        <div class="dname" id="d-name"></div>
+        <div class="dp-score-row" id="d-score-row"></div>
+        <div class="dp-dims" id="d-dims"></div>
+        <div class="dp-hour" id="d-hour"></div>
+        <div class="dp-addr-row">
+          <div class="dp-addr" id="d-addr"></div>
+          <div class="dp-actions">
+            <button class="dp-act" onclick="toast('正式版唤起高德 App 导航')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>导航
+            </button>
+            <button class="dp-act" onclick="toast('演示版未绑定电话')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>电话
+            </button>
+          </div>
+        </div>
+        <div class="dp-intro">
+          <div class="dp-intro-t">简介 <span class="more" id="d-importer"></span></div>
+          <div class="dp-intro-x" id="d-intro"></div>
+        </div>
+        <div class="dp-tabs">
+          <button class="dp-tab" id="tab-album" onclick="setDetailTab('album')">相册 <span id="d-album-n2"></span></button>
+          <button class="dp-tab" id="tab-review" onclick="setDetailTab('review')">评价 <span id="d-rv-n"></span></button>
+        </div>
+        <div class="dp-pane" id="d-pane-album" style="display:none;"></div>
+        <div class="dp-pane" id="d-pane-review"></div>
+      </div>
     </div>
     <div class="action-bar">
       <button class="btn-rate" onclick="openRate()">
@@ -462,55 +571,34 @@ body{
     <div class="bottom-fixed"><button class="btn-primary" onclick="doImport()">导入到店单</button></div>
   </div>
 
-  <!-- 我的 -->
-  <div class="scr" id="scr-me">
+  <!-- 定位选择（高德样式） -->
+  <div class="scr" id="scr-loc">
+    <div class="loc-head">
+      <button class="icon-btn" onclick="show('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="loc-search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="loc-input" placeholder="搜索城市/商圈/地标/位置" oninput="locSearch(this.value)">
+      </div>
+    </div>
     <div class="scroll">
-      <div class="me-head">
-        <div class="me-avatar">主</div>
-        <div>
-          <div class="me-name">主人</div>
-          <div class="me-sub" id="me-sub"></div>
+      <div class="loc-cur">
+        <div class="lc-label">当前定位</div>
+        <div class="lc-row">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="#FF5A3C"><path d="M12 22s-8-6.2-8-12a8 8 0 0116 0c0 5.8-8 12-8 12z"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>
+          <b id="loc-cur-name">常青棉织厂住宅楼</b>
+          <span class="lc-reloc" onclick="reloc()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+            重新定位
+          </span>
         </div>
       </div>
-      <div class="stat-row" id="me-stats"></div>
-      <div class="section-t" style="margin:16px 20px 0;">我的评价</div>
-      <div id="me-reviews"></div>
-      <div class="menu-list">
-        <div class="menu-item" onclick="toast('地图足迹待接高德 JS API')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          我的足迹地图
-          <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-        </div>
-        <div class="menu-item" onclick="toast('演示版暂未开放')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12"/></svg>
-          设置
-          <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
-        </div>
+      <div class="loc-sec">更多地点</div>
+      <div class="loc-body" id="loc-body">
+        <div class="loc-rail" id="loc-rail"></div>
+        <div class="loc-col col2" id="loc-col2"></div>
+        <div class="loc-col" id="loc-col3"></div>
       </div>
-    </div>
-    <div class="tabbar">
-      <button class="tab" onclick="show('home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-        首页
-      </button>
-      <button class="tab" onclick="toast('地图页待接高德 JS API，原型先做列表')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        地图
-      </button>
-      <button class="tab" onclick="show('import')"><div class="tab-add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></button>
-      <button class="tab on" onclick="show('me')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-        我的
-      </button>
-    </div>
-  </div>
-
-  <!-- 定位选择弹层 -->
-  <div class="overlay" id="ov-loc">
-    <div class="sheet" style="padding-bottom:24px;">
-      <div class="sheet-title">选择定位</div>
-      <div style="font-size:12px;color:var(--text2);text-align:center;margin-top:4px;">切换后列表按所选定位由近到远排序</div>
-      <div style="margin-top:10px;" id="loc-list"></div>
+      <div class="loc-res" id="loc-results" style="display:none;"></div>
     </div>
   </div>
 
@@ -520,11 +608,13 @@ body{
       <div class="sheet-title">给「<span id="rate-name"></span>」写评价</div>
       <div class="sheet-sub">评价全员可见 · 拖动滑条打分</div>
       <div class="rate-lines">
-        <div class="rate-line"><span class="k">味道</span><input type="range" min="1" max="5" step="0.5" value="4.5" oninput="rateInput(this)"><span class="num" id="rn0">4.5</span></div>
+        <div class="rate-line"><span class="k">口味</span><input type="range" min="1" max="5" step="0.5" value="4.5" oninput="rateInput(this)"><span class="num" id="rn0">4.5</span></div>
         <div class="rate-line"><span class="k">环境</span><input type="range" min="1" max="5" step="0.5" value="4" oninput="rateInput(this)"><span class="num" id="rn1">4.0</span></div>
         <div class="rate-line"><span class="k">服务</span><input type="range" min="1" max="5" step="0.5" value="4" oninput="rateInput(this)"><span class="num" id="rn2">4.0</span></div>
       </div>
-      <textarea id="rate-text" placeholder="说说这道菜、这家店的体验…"></textarea>
+      <textarea id="rate-text" placeholder="说说这家店的体验…"></textarea>
+      <div class="rate-photos" id="rate-photos"></div>
+      <input type="file" id="rate-file" accept="image/*" multiple style="display:none;" onchange="rateFiles(this)">
       <button class="btn-primary" style="margin-top:16px;" onclick="submitRate()">发布评价</button>
     </div>
   </div>
@@ -538,31 +628,68 @@ var USERS = {
   jie:{n:'阿杰', c:'#2F6FE4', ch:'杰'},
   me:{n:'主人', c:'#3BA272', ch:'主'}
 };
-var LOCATIONS = ['大学城', '政务区', '滨湖新区', '经开区'];
-var curLoc = '大学城';
+var AMAP_KEY = ''; // 高德开放平台申请「Web端(JS API)」key 后填这里；填了之后搜索/重定位走真实高德接口，不填用内置演示数据
+var curLoc = {n:'常青棉织厂住宅楼', coord:[117.258, 31.836]};
+var curRail = '行政区/商圈';
+var curDistrict = '蜀山区';
+var RAIL = ['行政区/商圈', '地铁', '周边商场'];
+var LOC_DATA = {
+  '行政区/商圈': [
+    {n:'全城', lms:[]},
+    {n:'高新区', lms:[{n:'之心城',c:[117.190,31.855]},{n:'大蜀山',c:[117.170,31.845]}]},
+    {n:'政务区', lms:[{n:'天鹅湖万达广场',c:[117.236,31.815]},{n:'华润万象城',c:[117.243,31.810]},{n:'合肥大剧院',c:[117.232,31.818]}]},
+    {n:'新站区', lms:[{n:'贵池路',c:[117.310,31.870]},{n:'职教城',c:[117.320,31.890]}]},
+    {n:'经开区', lms:[{n:'明珠广场',c:[117.218,31.772]},{n:'中环城',c:[117.224,31.768]},{n:'翡翠湖',c:[117.212,31.762]}]},
+    {n:'蜀山区', lms:[{n:'黄望潜/皖河支路',c:[117.248,31.828]},{n:'三里庵',c:[117.256,31.845]},{n:'大学城',c:[117.208,31.790]},{n:'西七里塘',c:[117.240,31.850]}]},
+    {n:'庐阳区', lms:[{n:'淮河路步行街',c:[117.285,31.863]},{n:'四牌楼/黄山大厦',c:[117.283,31.860]},{n:'三孝口',c:[117.272,31.858]}]},
+    {n:'包河区', lms:[{n:'中科大/黄金广场',c:[117.295,31.833]},{n:'桐城路',c:[117.288,31.825]},{n:'宁国路',c:[117.300,31.830]}]},
+    {n:'瑶海区', lms:[{n:'万达广场',c:[117.335,31.862]},{n:'长江东路',c:[117.330,31.868]}]},
+    {n:'肥西县', lms:[{n:'1912街区',c:[117.155,31.725]},{n:'上派镇',c:[117.148,31.712]}]},
+    {n:'长丰县', lms:[{n:'北城世纪城',c:[117.145,31.995]}]}
+  ],
+  '地铁': [
+    {n:'1号线', lms:[{n:'合肥火车站',c:[117.310,31.900]},{n:'大东门',c:[117.290,31.870]},{n:'包公园',c:[117.300,31.840]}]},
+    {n:'2号线', lms:[{n:'三里庵',c:[117.256,31.845]},{n:'四牌楼',c:[117.283,31.860]},{n:'南岗',c:[117.190,31.850]}]},
+    {n:'3号线', lms:[{n:'政务中心',c:[117.235,31.812]},{n:'幸福坝',c:[117.210,31.790]},{n:'合肥西站',c:[117.230,31.870]}]}
+  ],
+  '周边商场': [
+    {n:'热门商场', lms:[{n:'天鹅湖万达广场',c:[117.236,31.815]},{n:'华润万象城',c:[117.243,31.810]},{n:'合肥银泰中心',c:[117.284,31.862]},{n:'包河万达广场',c:[117.305,31.825]},{n:'滨湖银泰城',c:[117.320,31.790]}]}
+  ]
+};
+function distKm(a, b){
+  if(!a || !b) return null;
+  var dx = (a[0]-b[0]) * 94, dy = (a[1]-b[1]) * 111;
+  return Math.sqrt(dx*dx + dy*dy);
+}
 var pool = [
   {id:1, name:'老谢龙虾·蒜蓉大虾', emoji:'🍲', g:'g1', price:'¥128/人',
    tags:['小龙虾','夜宵','朋友聚餐'], addr:'合肥市蜀山区大学城商业街B座1层',
-   dists:{'大学城':2.3,'政务区':8.5,'滨湖新区':12.4,'经开区':6.8},
+   coord:[117.213, 31.792],
    visited:true, importedBy:'feng', date:'2026-08-12',
    intro:'藏在大学城的老牌龙虾店，蒜蓉味是招牌，虾个头大、肉质弹。下午五点开门经常排队，建议错峰去。啤酒第二瓶半价。',
+   photos:[{g:'g1',emoji:'🍲'},{g:'g1',emoji:'🦞'},{g:'g2',emoji:'🍺'},{g:'g3',emoji:'🥢'}],
+   hours:'营业中 17:00 - 次日 02:00',
    reviews:[
-     {u:'feng', t:'蒜蓉yyds，一人干了两斤！就是等位等了四十分钟，建议提前取号。', s:[5,4,4], time:'3 天前'},
-     {u:'jie', t:'味道没得说，但环境一般，夏天露天位有点热。人均比想象中贵一点。', s:[5,3,4], time:'1 周前'}
+     {u:'feng', t:'蒜蓉yyds，一人干了两斤！就是等位等了四十分钟，建议提前取号。', s:[5,4,4], time:'3 天前', p:[{g:'g1',emoji:'🦞'},{g:'g1',emoji:'🍲'}]},
+     {u:'jie', t:'味道没得说，但环境一般，夏天露天位有点热。人均比想象中贵一点。', s:[5,3,4], time:'1 周前', p:[{g:'g2',emoji:'🍺'}]}
    ]},
   {id:2, name:'鮨心·怀石料理', emoji:'🍣', g:'g2', price:'¥368/人',
    tags:['日料','omakase','约会'], addr:'合肥市政务区银泰城 4F',
-   dists:{'大学城':5.1,'政务区':1.2,'滨湖新区':9.6,'经开区':7.3},
+   coord:[117.236, 31.813],
    visited:true, importedBy:'jie', date:'2026-09-02',
    intro:'政务区环境最好的日料，师傅是东京回来的，金枪鱼大腹是招牌，预算充足直接上 omakase。',
+   photos:[{g:'g2',emoji:'🍣'},{g:'g4',emoji:'🐟'},{g:'g2',emoji:'🍶'}],
+   hours:'休息中 10:30 - 14:30, 17:00 - 22:00',
    reviews:[
-     {u:'jie', t:'金枪鱼大腹绝了，师傅现切。预算充足的话直接上 omakase。', s:[5,5,4], time:'1 周前'}
+     {u:'jie', t:'金枪鱼大腹绝了，师傅现切。预算充足的话直接上 omakase。', s:[5,5,4], time:'1 周前', p:[{g:'g2',emoji:'🍣'}]}
    ]},
   {id:3, name:'巷子口家常菜', emoji:'🥘', g:'g3', price:'¥56/人',
    tags:['徽菜','下饭','性价比'], addr:'合肥市蜀山区潜山路与望江西路交口',
-   dists:{'大学城':0.8,'政务区':7.9,'滨湖新区':13.5,'经开区':5.2},
+   coord:[117.250, 31.828],
    visited:false, importedBy:'me', date:'2026-12-20',
    intro:'开在巷子口的家常菜馆，徽菜家常味，红烧肉是招牌，工作日中午人也不少。',
+   photos:[{g:'g3',emoji:'🥘'},{g:'g3',emoji:'🍖'}],
+   hours:'营业中 10:30 - 21:00',
    reviews:[]}
 ];
 var nextId = 4;
@@ -597,7 +724,7 @@ function show(name){
   document.querySelectorAll('.scr').forEach(function(s){ s.classList.remove('active'); });
   document.getElementById('scr-'+name).classList.add('active');
   if(name==='home') renderHome();
-  if(name==='me') renderMe();
+  if(name==='loc') renderLocPage();
   var sb = document.getElementById('sbar'), hb = document.getElementById('hbar');
   if(name==='detail'){ sb.classList.add('light'); hb.classList.add('light'); }
   else { sb.classList.remove('light'); hb.classList.remove('light'); }
@@ -621,8 +748,11 @@ function doLogin(){
 /* —— 首页 —— */
 function renderHome(){
   document.getElementById('home-sub').textContent = '你、小锋、阿杰共同维护的店单';
-  document.getElementById('loc-name').textContent = curLoc;
-  var list = pool.slice().sort(function(a,b){ return a.dists[curLoc] - b.dists[curLoc]; });
+  document.getElementById('loc-name').textContent = curLoc.n;
+  var list = pool.slice();
+  if(curLoc.coord){
+    list.sort(function(a,b){ return distKm(a.coord, curLoc.coord) - distKm(b.coord, curLoc.coord); });
+  }
   var el = document.getElementById('rest-list');
   if(!list.length){
     el.innerHTML = '<div class="empty"><div class="e">🍽️</div><p>店单还是空的<br>点底栏的 + 粘贴高德链接导入第一家</p></div>';
@@ -631,8 +761,8 @@ function renderHome(){
   var h = '';
   list.forEach(function(r){
     var sc = avg(r);
-    var d = r.dists[curLoc];
-    var dTxt = (d == null) ? '未知' : d.toFixed(1) + 'km';
+    var d = distKm(r.coord, curLoc.coord);
+    var dTxt = (d == null) ? '' : d.toFixed(1) + 'km';
     h += '<div class="rest-card" onclick="openDetail('+r.id+')">'
       + '<div class="rest-img '+r.g+'"><div class="emoji">'+r.emoji+'</div></div>'
       + '<div class="rest-body">'
@@ -654,73 +784,124 @@ function openDetail(id){
   renderDetail();
   show('detail');
 }
+var ratePhotos = [];
+function photoInner(p){
+  if(p.img) return '<img src="'+p.img+'">';
+  return '<div class="'+(p.g||'g4')+'" style="position:absolute;inset:0;"></div><div class="emoji">'+p.emoji+'</div>';
+}
+function allPhotos(r){
+  var arr = r.photos.slice();
+  r.reviews.forEach(function(v){ (v.p||[]).forEach(function(p){ arr.push(p); }); });
+  return arr;
+}
 function renderDetail(){
   var r = pool.filter(function(x){ return x.id===curId; })[0];
   if(!r) return;
-  document.getElementById('d-hero').style.background = 'linear-gradient(140deg,#FF9A62 0%,#E85B3A 55%,#C43F22 100%)';
-  document.getElementById('d-emoji').textContent = r.emoji;
+  var c = '';
+  r.photos.forEach(function(p){ c += '<div class="slide">'+photoInner(p)+'</div>'; });
+  document.getElementById('d-carousel').innerHTML = c;
+  document.getElementById('d-name').textContent = r.name;
   var sc = avg(r);
-  var d = r.dists[curLoc];
-  var dTxt = (d == null) ? '未知' : d.toFixed(1) + 'km';
-  var head = '<div class="dname">'+r.name+'</div>'
-    + '<div class="dsub">'
-    + (sc?'<span class="dscore">'+sc.toFixed(1)+'</span>':'<span class="dscore" style="color:var(--text2);font-size:13px;">暂无评分</span>')
-    + '<span class="dprice">'+r.price+'</span>'
-    + '<span class="dstatus">营业中</span></div>'
-    + '<div class="group-strip"><div class="gs-avatars">'
-    + avatarHtml(r.importedBy, 22)
-    + (r.reviews.length? r.reviews.map(function(v){return avatarHtml(v.u,22);}).join('') : '')
-    + '</div><span class="gs-text">'+USERS[r.importedBy].n+' 导入 · '
-    + (r.reviews.length? r.reviews.length+' 人评过分' : '等你第一个来评') +'</span></div>'
-    + '<div class="rate-break">'
-    + dimBlock('味道', dimAvg(r,0)) + dimBlock('环境', dimAvg(r,1)) + dimBlock('服务', dimAvg(r,2))
-    + '</div>';
-  document.getElementById('d-head').innerHTML = head;
-  var body = ''
-    + '<div class="mapbox" onclick="toast(\'演示版：正式版这里接入高德 JS API\')">'
-    + '<div class="map-road h1"></div><div class="map-road h2"></div><div class="map-road v1"></div><div class="map-road v2"></div><div class="map-road river"></div>'
-    + '<div class="pin me"></div><div class="pin"></div>'
-    + '<div class="map-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>高德导航</div></div>'
-    + '<div class="addr-text">'
-    + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
-    + r.addr+' · 距您 '+dTxt+'</div>'
-    + '<div class="section-t">简介<span class="more">'+r.date+' 导入</span></div>'
-    + '<div class="intro">'+r.intro+'</div>'
-    + '<div class="section-t">评价 <span class="more">'+(r.reviews.length? r.reviews.length+' 条 · 全员可见' : '还没有评价')+'</span></div>';
+  document.getElementById('d-score-row').innerHTML =
+    (sc? starsHtml(sc)+'<span class="score">'+sc.toFixed(1)+'</span>' : '<span style="font-size:13px;color:var(--text2);">暂无评分</span>')
+    + '<span class="cnt">'+r.reviews.length+' 条</span>'
+    + '<span class="cnt" style="margin-left:auto;">'+r.price+'</span>';
+  function dm(i){ var v = dimAvg(r,i); return v==null? '-' : v.toFixed(1); }
+  document.getElementById('d-dims').innerHTML =
+    '<span>口味 <b>'+dm(0)+'</b></span><span>环境 <b>'+dm(1)+'</b></span><span>服务 <b>'+dm(2)+'</b></span>';
+  document.getElementById('d-hour').textContent = r.hours;
+  var d = distKm(r.coord, curLoc.coord);
+  var dTxt = (d == null) ? '' : '<div class="sub">距您 '+d.toFixed(1)+'km</div>';
+  document.getElementById('d-addr').innerHTML = r.addr + dTxt;
+  var n = allPhotos(r).length;
+  document.getElementById('d-album-chip').textContent = '相册 '+n;
+  document.getElementById('d-album-n2').textContent = n;
+  document.getElementById('d-rv-n').textContent = r.reviews.length;
+  document.getElementById('d-intro').textContent = r.intro;
+  document.getElementById('d-importer').textContent = USERS[r.importedBy].n+' 导入 · '+r.date;
+  renderAlbumPane(r);
+  renderReviewPane(r);
+  setDetailTab('review');
+}
+function renderAlbumPane(r){
+  var arr = allPhotos(r);
+  var h = '';
+  if(arr.length){
+    h = '<div class="album-grid">';
+    arr.forEach(function(p){ h += '<div class="album-cell">'+photoInner(p)+'</div>'; });
+    h += '</div>';
+  } else {
+    h = '<div class="empty"><p>暂无内容</p></div>';
+  }
+  document.getElementById('d-pane-album').innerHTML = h;
+}
+function renderReviewPane(r){
+  var h = '';
   if(r.reviews.length){
     r.reviews.forEach(function(v){
-      body += '<div class="review"><div class="rv-head">'
+      h += '<div class="review"><div class="rv-head">'
         + avatarHtml(v.u, 30)
         + '<div class="rv-name">'+USERS[v.u].n+'</div>'
         + '<div class="rv-stars">'+starsHtml((v.s[0]+v.s[1]+v.s[2])/3)+'</div></div>'
-        + '<div class="rv-text">'+v.t+'</div>'
-        + '<div class="rv-meta"><span>'+v.time+'</span><span>味道 '+v.s[0]+' · 环境 '+v.s[1]+' · 服务 '+v.s[2]+'</span></div></div>';
+        + '<div class="rv-text">'+v.t+'</div>';
+      if(v.p && v.p.length){
+        h += '<div class="rv-photos">';
+        v.p.forEach(function(p){ h += '<div class="rv-photo">'+photoInner(p)+'</div>'; });
+        h += '</div>';
+      }
+      h += '<div class="rv-meta"><span>'+v.time+'</span><span>口味 '+v.s[0]+' · 环境 '+v.s[1]+' · 服务 '+v.s[2]+'</span></div></div>';
     });
   } else {
-    body += '<div class="review" style="text-align:center;color:var(--text2);font-size:13px;padding:20px;">还没有人写过评价<br>去吃过的话，做第一个写评价的人吧</div>';
+    h = '<div class="review" style="text-align:center;color:var(--text2);font-size:13px;padding:20px;">还没有人写过评价<br>去吃过的话，做第一个写评价的人吧</div>';
   }
-  document.getElementById('d-body').innerHTML = body;
+  document.getElementById('d-pane-review').innerHTML = h;
 }
-function dimBlock(k, v){
-  return '<div class="rb"><div class="k">'+k+'</div><div class="v">'+(v? v.toFixed(1)+' <small>/5</small>' : '<small style="font-size:13px;">待评价</small>')+'</div></div>';
+function setDetailTab(t){
+  var a = document.getElementById('d-pane-album'), v = document.getElementById('d-pane-review');
+  var ta = document.getElementById('tab-album'), tv = document.getElementById('tab-review');
+  if(t==='album'){ a.style.display='block'; v.style.display='none'; ta.classList.add('on'); tv.classList.remove('on'); }
+  else { a.style.display='none'; v.style.display='block'; tv.classList.add('on'); ta.classList.remove('on'); }
 }
 /* —— 写评价 —— */
 function openRate(){
   var r = pool.filter(function(x){ return x.id===curId; })[0];
   document.getElementById('rate-name').textContent = r.name;
   document.getElementById('rate-text').value = '';
+  ratePhotos = [];
+  renderRatePhotos();
   document.getElementById('ov-rate').classList.add('show');
 }
 function rateInput(el){
   var i = ['rn0','rn1','rn2'][Array.prototype.indexOf.call(document.querySelectorAll('.rate-line input'), el)];
   document.getElementById(i).textContent = Number(el.value).toFixed(1);
 }
+function renderRatePhotos(){
+  var h = '';
+  ratePhotos.forEach(function(p,i){
+    h += '<div class="rate-ph">'+photoInner(p)+'<div class="ph-x" onclick="removeRatePhoto('+i+')">✕</div></div>';
+  });
+  h += '<div class="rate-add" onclick="document.getElementById(\'rate-file\').click()">'
+    + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>图片</div>';
+  document.getElementById('rate-photos').innerHTML = h;
+}
+function rateFiles(input){
+  Array.prototype.forEach.call(input.files, function(f){
+    ratePhotos.push({img: URL.createObjectURL(f)});
+  });
+  input.value = '';
+  renderRatePhotos();
+}
+function removeRatePhoto(i){ ratePhotos.splice(i,1); renderRatePhotos(); }
 function closeOv(){ document.getElementById('ov-rate').classList.remove('show'); }
 function submitRate(){
   var r = pool.filter(function(x){ return x.id===curId; })[0];
   var vals = document.querySelectorAll('.rate-line input');
   var t = document.getElementById('rate-text').value.trim();
-  r.reviews.push({u:'me', t: t || '这家店不错，值得再来。', s:[Number(vals[0].value),Number(vals[1].value),Number(vals[2].value)], time:'刚刚'});
+  r.reviews.push({
+    u:'me', t: t || '这家店不错，值得再来。',
+    s:[Number(vals[0].value),Number(vals[1].value),Number(vals[2].value)],
+    time:'刚刚', p: ratePhotos.slice()
+  });
   r.visited = true;
   closeOv();
   renderDetail(); renderHome();
@@ -730,30 +911,84 @@ document.getElementById('ov-rate').addEventListener('click', function(e){
   if(e.target === this) closeOv();
 });
 
-/* —— 定位切换 —— */
-function openLoc(){
-  renderLocList();
-  document.getElementById('ov-loc').classList.add('show');
-}
-function renderLocList(){
-  var h = '';
-  LOCATIONS.forEach(function(l){
-    h += '<div class="loc-item" onclick="pickLoc(\''+l+'\')"><span>'+l+'</span>'
-      + (l===curLoc? '<svg style="margin-left:auto;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2.5"><path d="M4 12.5l5 5L20 6.5"/></svg>' : '')
-      + '</div>';
+/* —— 定位选择（高德城市选择页式） —— */
+function renderLocPage(){
+  document.getElementById('loc-cur-name').textContent = curLoc.n;
+  var rh = '';
+  RAIL.forEach(function(r){
+    rh += '<div class="rail-item '+(curRail===r?'on':'')+'" onclick="setRail(\''+r+'\')">'+r+'</div>';
   });
-  document.getElementById('loc-list').innerHTML = h;
+  document.getElementById('loc-rail').innerHTML = rh;
+  var items = LOC_DATA[curRail] || [];
+  if(!items.some(function(it){ return it.n===curDistrict; })) curDistrict = items.length? items[0].n : null;
+  var c2 = '<div class="col-head">热门地点</div>';
+  items.forEach(function(it){
+    c2 += '<div class="col-item '+(curDistrict===it.n?'on':'')+'" onclick="pickDistrict(\''+it.n+'\')">'+it.n+'</div>';
+  });
+  document.getElementById('loc-col2').innerHTML = c2;
+  var c3 = '';
+  var cur = items.filter(function(it){ return it.n===curDistrict; })[0];
+  if(cur && cur.lms && cur.lms.length){
+    c3 += '<div class="col-head">'+cur.n+'</div>';
+    cur.lms.forEach(function(l){
+      c3 += '<div class="col-item" onclick="pickLoc(\''+l.n+'\', ['+l.c[0]+','+l.c[1]+'])">'+l.n+'</div>';
+    });
+  }
+  document.getElementById('loc-col3').innerHTML = c3;
 }
-function pickLoc(l){
-  curLoc = l;
-  document.getElementById('ov-loc').classList.remove('show');
-  document.getElementById('loc-name').textContent = l;
+function setRail(r){
+  curRail = r;
+  var items = LOC_DATA[r] || [];
+  curDistrict = items.length? items[0].n : null;
+  renderLocPage();
+}
+function pickDistrict(n){
+  var it = LOC_DATA[curRail].filter(function(x){ return x.n===n; })[0];
+  curDistrict = n;
+  if(it && (!it.lms || !it.lms.length)){ pickLoc(n, it.c || null); return; }
+  renderLocPage();
+}
+function pickLoc(n, coord){
+  curLoc = {n:n, coord:coord};
+  show('home');
   renderHome();
-  toast('已切换定位：' + l);
+  toast('已切换定位：' + n);
 }
-document.getElementById('ov-loc').addEventListener('click', function(e){
-  if(e.target === this) this.classList.remove('show');
-});
+function reloc(){
+  var spots = [
+    {n:'常青棉织厂住宅楼', coord:[117.258, 31.836]},
+    {n:'大学城商业街', coord:[117.209, 31.790]}
+  ];
+  var i = 0;
+  for(var k=0;k<spots.length;k++){ if(spots[k].n===curLoc.n){ i = (k+1)%spots.length; break; } }
+  curLoc = spots[i];
+  renderLocPage();
+  renderHome();
+  toast('重新定位：' + curLoc.n);
+}
+function locSearch(q){
+  var body = document.getElementById('loc-body');
+  var res = document.getElementById('loc-results');
+  q = (q||'').trim();
+  if(!q){ body.style.display='flex'; res.style.display='none'; res.innerHTML=''; return; }
+  var out = '';
+  Object.keys(LOC_DATA).forEach(function(rail){
+    LOC_DATA[rail].forEach(function(it){
+      if(rail==='行政区/商圈' && it.n.indexOf(q) > -1){
+        out += '<div class="res-item" onclick="pickDistrictResult(\''+it.n+'\')">'+it.n+'<small>'+rail+'</small></div>';
+      }
+      (it.lms||[]).forEach(function(l){
+        if(l.n.indexOf(q) > -1){
+          out += '<div class="res-item" onclick="pickLoc(\''+l.n+'\', ['+l.c[0]+','+l.c[1]+'])">'+l.n+'<small>'+rail+' · '+it.n+'</small></div>';
+        }
+      });
+    });
+  });
+  body.style.display = 'none';
+  res.style.display = 'block';
+  res.innerHTML = out || '<div class="empty"><p>没找到相关地点</p></div>';
+}
+function pickDistrictResult(n){ setRail('行政区/商圈'); pickDistrict(n); }
 
 /* —— 导入 —— */
 function detectLink(){
@@ -777,9 +1012,10 @@ function doImport(){
   pool.push({
     id:nextId++, name:impParsed.name, emoji:'🍽️', g:'g4', price:'¥--/人',
     tags:['新导入'], addr:impParsed.addr,
-    dists:{'大学城':4.6,'政务区':6.2,'滨湖新区':10.8,'经开区':5.4},
+    coord:[curLoc.coord[0]+0.012, curLoc.coord[1]+0.009],
     visited:false, importedBy:'me',
     date:'2026-12-31', intro:intro,
+    photos:[{g:'g4',emoji:'🍽️'}], hours:'营业时间待补充',
     reviews:[]
   });
   impParsed = null;
@@ -790,34 +1026,6 @@ function doImport(){
   document.getElementById('imp-addr').textContent = '';
   show('home');
   toast('导入成功，已经进店单了');
-}
-
-/* —— 我的 —— */
-function renderMe(){
-  var visited = pool.filter(function(r){return r.visited;}).length;
-  var myRv = 0;
-  pool.forEach(function(r){ r.reviews.forEach(function(v){ if(v.u==='me') myRv++; }); });
-  document.getElementById('me-sub').textContent = '寻味 Lv.3 · 与 2 位好友共藏 '+pool.length+' 家店';
-  document.getElementById('me-stats').innerHTML =
-    '<div class="stat"><div class="n">'+pool.length+'</div><div class="k">店单</div></div>'
-    + '<div class="stat"><div class="n">'+visited+'</div><div class="k">去过</div></div>'
-    + '<div class="stat"><div class="n">'+myRv+'</div><div class="k">我的评价</div></div>'
-    + '<div class="stat"><div class="n">2</div><div class="k">好友</div></div>';
-  var mine = [];
-  pool.forEach(function(r){ r.reviews.forEach(function(v){ if(v.u==='me') mine.push({r:r,v:v}); }); });
-  var el = document.getElementById('me-reviews');
-  if(!mine.length){
-    el.innerHTML = '<div class="empty"><p>暂无内容</p></div>';
-    return;
-  }
-  var h = '';
-  mine.forEach(function(m){
-    h += '<div class="my-review" onclick="openDetail('+m.r.id+')">'
-      + '<div class="mr-rest"><div class="mr-img '+m.r.g+'"><div class="emoji">'+m.r.emoji+'</div></div>'
-      + '<div class="mr-name">'+m.r.name+'</div><div class="mr-time">'+m.v.time+'</div></div>'
-      + '<div class="mr-text">'+m.v.t+'</div></div>';
-  });
-  el.innerHTML = h;
 }
 </script>
 </body>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>寻味 · 饭店收藏 App 概念图</title>
+<style>
+:root{
+  --primary:#FF5A3C;
+  --primary-soft:#FFF1EC;
+  --bg:#F7F5F2;
+  --card:#FFFFFF;
+  --text:#26221E;
+  --text2:#8A8177;
+  --line:#EDE8E2;
+  --star:#FFB020;
+  --green:#3BA272;
+  --green-soft:#E8F5EE;
+  --blue:#2F6FE4;
+  --blue-soft:#EAF1FD;
+  --r-lg:16px;
+  --r-md:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:#ECE9E4;
+  font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  padding:48px 32px 64px;
+}
+.page-head{max-width:1720px;margin:0 auto 36px;}
+.page-head h1{font-size:26px;font-weight:700;letter-spacing:.5px;}
+.page-head p{color:var(--text2);font-size:14px;margin-top:8px;}
+.board{
+  display:flex;gap:36px;justify-content:center;flex-wrap:wrap;
+  max-width:1720px;margin:0 auto;
+}
+.shot{display:flex;flex-direction:column;align-items:center;gap:14px;}
+.shot-label{font-size:14px;font-weight:600;color:var(--text);}
+.shot-label span{color:var(--text2);font-weight:400;margin-left:8px;font-size:12px;}
+.phone{
+  width:390px;height:844px;background:var(--bg);
+  border:10px solid #1B1815;border-radius:44px;
+  overflow:hidden;position:relative;flex-shrink:0;
+  box-shadow:0 24px 48px rgba(30,25,20,.18);
+}
+.statusbar{
+  height:44px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;font-size:13px;font-weight:600;background:transparent;position:relative;z-index:5;
+}
+.statusbar .icons{display:flex;gap:5px;align-items:center;}
+.homebar{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  width:134px;height:5px;border-radius:3px;background:#1B1815;opacity:.85;z-index:9;
+}
+.screen{height:calc(100% - 44px);display:flex;flex-direction:column;overflow:hidden;}
+
+/* ===== 首页 ===== */
+.home-top{padding:4px 20px 0;}
+.home-title{font-size:24px;font-weight:700;}
+.searchbar{
+  margin-top:12px;height:42px;background:var(--card);border:1px solid var(--line);
+  border-radius:21px;display:flex;align-items:center;padding:0 14px;gap:8px;
+  color:var(--text2);font-size:14px;
+}
+.chips{display:flex;gap:8px;margin-top:12px;overflow:hidden;}
+.chip{
+  height:32px;padding:0 14px;border-radius:16px;font-size:13px;
+  background:var(--card);border:1px solid var(--line);color:var(--text2);
+  display:flex;align-items:center;cursor:pointer;user-select:none;transition:.15s;
+}
+.chip.on{background:var(--text);color:#fff;border-color:var(--text);}
+.chip.hot{color:var(--primary);border-color:var(--primary);}
+.rest-list{flex:1;overflow:hidden;padding:14px 20px 0;display:flex;flex-direction:column;gap:12px;}
+.rest-card{
+  background:var(--card);border-radius:var(--r-lg);padding:12px;
+  display:flex;gap:12px;border:1px solid var(--line);
+}
+.rest-img{width:76px;height:76px;border-radius:var(--r-md);flex-shrink:0;position:relative;}
+.rest-img .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;}
+.g1{background:linear-gradient(135deg,#FFD9C9,#FFAB8F);}
+.g2{background:linear-gradient(135deg,#FFE9B8,#FFC95C);}
+.g3{background:linear-gradient(135deg,#D8F3E3,#9FDCC0);}
+.rest-body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.rest-name-row{display:flex;align-items:center;gap:6px;}
+.rest-name{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wanna{
+  font-size:10px;color:var(--primary);background:var(--primary-soft);
+  border-radius:4px;padding:1px 6px;flex-shrink:0;font-weight:600;
+}
+.stars{display:flex;align-items:center;gap:2px;margin-top:4px;}
+.star{width:13px;height:13px;fill:var(--star);}
+.score{font-size:13px;font-weight:700;color:#E8890C;margin-left:4px;}
+.price{font-size:12px;color:var(--text2);margin-left:auto;}
+.rest-tags{display:flex;gap:6px;margin-top:6px;flex-wrap:nowrap;overflow:hidden;}
+.ttag{font-size:11px;color:var(--text2);background:var(--bg);border-radius:4px;padding:2px 7px;white-space:nowrap;}
+.rest-addr{font-size:12px;color:var(--text2);margin-top:auto;display:flex;align-items:center;gap:4px;}
+.dist{margin-left:auto;color:var(--blue);font-weight:600;}
+.tabbar{
+  height:78px;background:var(--card);border-top:1px solid var(--line);
+  display:flex;align-items:flex-start;padding-top:10px;flex-shrink:0;
+}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--text2);}
+.tab.on{color:var(--primary);font-weight:600;}
+.tab svg{width:24px;height:24px;}
+.tab-add{
+  width:48px;height:48px;border-radius:50%;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;margin-top:-16px;
+  box-shadow:0 6px 14px rgba(255,90,60,.4);
+}
+
+/* ===== 详情 ===== */
+.hero{height:230px;position:relative;flex-shrink:0;}
+.hero .ph{position:absolute;inset:0;background:linear-gradient(140deg,#FF9A62 0%,#E85B3A 55%,#C43F22 100%);}
+.hero .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:72px;}
+.backbtn{
+  position:absolute;top:14px;left:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:4;
+}
+.collectbtn{
+  position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;z-index:4;
+}
+.detail-scroll{flex:1;overflow:hidden;background:var(--bg);margin-top:-24px;border-radius:24px 24px 0 0;position:relative;z-index:3;padding:18px 20px 0;}
+.dname{font-size:21px;font-weight:700;}
+.dsub{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.dscore{font-size:15px;font-weight:700;color:#E8890C;}
+.dprice{font-size:13px;color:var(--text2);}
+.dstatus{font-size:11px;color:var(--green);background:var(--green-soft);border-radius:4px;padding:2px 7px;font-weight:600;}
+.rate-break{display:flex;gap:8px;margin-top:14px;}
+.rb{flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;}
+.rb .k{font-size:11px;color:var(--text2);}
+.rb .v{font-size:16px;font-weight:700;margin-top:2px;}
+.rb .v small{font-size:10px;color:var(--text2);font-weight:400;}
+.mapbox{
+  margin-top:12px;height:110px;border-radius:var(--r-md);overflow:hidden;position:relative;
+  background:#E9EFE6;
+}
+.map-road{position:absolute;background:#fff;}
+.map-road.h1{top:26px;left:0;right:0;height:10px;}
+.map-road.h2{top:78px;left:0;right:0;height:6px;}
+.map-road.v1{left:70px;top:0;bottom:0;width:10px;}
+.map-road.v2{left:250px;top:0;bottom:0;width:8px;}
+.map-road.river{background:#BBD8F0;top:52px;left:0;right:0;height:8px;}
+.pin{
+  position:absolute;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:var(--primary);border:2px solid #fff;left:50%;top:38px;margin-left:-11px;
+  box-shadow:0 3px 6px rgba(0,0,0,.25);
+}
+.pin.me{background:var(--blue);left:120px;top:70px;width:14px;height:14px;margin-left:0;border-radius:50%;}
+.map-nav{
+  position:absolute;right:10px;bottom:10px;height:30px;padding:0 12px;border-radius:15px;
+  background:var(--blue);color:#fff;font-size:12px;font-weight:600;
+  display:flex;align-items:center;gap:4px;
+}
+.addr-text{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-top:8px;}
+.section-t{font-size:15px;font-weight:700;margin-top:16px;display:flex;align-items:baseline;}
+.section-t .more{margin-left:auto;font-size:12px;color:var(--text2);font-weight:400;}
+.intro{font-size:13px;color:var(--text2);line-height:1.7;margin-top:8px;}
+.review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;margin-top:10px;}
+.rv-head{display:flex;align-items:center;gap:8px;}
+.avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;}
+.rv-name{font-size:13px;font-weight:600;}
+.rv-stars{margin-left:auto;display:flex;gap:2px;}
+.rv-stars .star{width:11px;height:11px;}
+.rv-text{font-size:13px;color:#4A443D;line-height:1.6;margin-top:8px;}
+.rv-meta{font-size:11px;color:var(--text2);margin-top:6px;display:flex;gap:12px;}
+.action-bar{
+  height:80px;background:var(--card);border-top:1px solid var(--line);flex-shrink:0;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+}
+.act-icon{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--text2);}
+.act-icon svg{width:22px;height:22px;}
+.btn-rate{
+  flex:1;height:46px;border-radius:23px;background:var(--primary);color:#fff;
+  font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 6px 14px rgba(255,90,60,.35);
+}
+
+/* ===== 添加 ===== */
+.add-head{padding:8px 20px 0;display:flex;align-items:center;}
+.add-title{font-size:18px;font-weight:700;margin-left:8px;}
+.poi-search{
+  margin:14px 20px 0;height:44px;background:var(--card);border:1.5px solid var(--primary);
+  border-radius:var(--r-md);display:flex;align-items:center;padding:0 12px;gap:8px;font-size:14px;
+}
+.poi-result{
+  margin:10px 20px 0;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:12px 14px;display:flex;align-items:center;gap:10px;
+}
+.poi-check{width:20px;height:20px;border-radius:50%;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.poi-name{font-size:14px;font-weight:600;}
+.poi-addr{font-size:12px;color:var(--text2);margin-top:2px;}
+.poi-dist{margin-left:auto;font-size:12px;color:var(--blue);flex-shrink:0;}
+.form{flex:1;overflow:hidden;padding:14px 20px 0;display:flex;flex-direction:column;gap:12px;}
+.f-label{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;display:flex;align-items:center;}
+.f-label .opt{font-size:11px;color:var(--text2);font-weight:400;margin-left:4px;}
+.photo-row{display:flex;gap:8px;}
+.ph-add{
+  width:64px;height:64px;border-radius:var(--r-md);border:1.5px dashed #C9C2B8;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--text2);font-size:10px;background:var(--card);
+}
+.ph-shot{width:64px;height:64px;border-radius:var(--r-md);position:relative;}
+.ph-shot .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;}
+.tag-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.pick{
+  height:32px;padding:0 14px;border-radius:16px;font-size:13px;background:var(--card);
+  border:1px solid var(--line);color:var(--text2);display:flex;align-items:center;cursor:pointer;transition:.15s;user-select:none;
+}
+.pick.on{background:var(--primary-soft);color:var(--primary);border-color:var(--primary);font-weight:600;}
+.score-row{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:10px;}
+.score-line{display:flex;align-items:center;gap:10px;}
+.score-line .k{font-size:13px;width:40px;color:var(--text);}
+.slider{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative;}
+.slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--primary);}
+.slider .dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--primary);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.15);}
+.score-line .num{font-size:13px;font-weight:700;color:var(--primary);width:26px;text-align:right;}
+.note-box{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px 14px;font-size:13px;color:var(--text);line-height:1.6;min-height:64px;
+}
+.note-box .ph2{color:#C4BDB3;}
+.btn-save{
+  margin:2px 0 12px;height:48px;border-radius:24px;background:var(--primary);color:#fff;
+  font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 14px rgba(255,90,60,.35);flex-shrink:0;
+}
+
+/* ===== 我的 ===== */
+.me-head{padding:10px 20px 0;display:flex;align-items:center;gap:14px;}
+.me-avatar{
+  width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#FF8A5C,#E85B3A);
+  color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.me-name{font-size:19px;font-weight:700;}
+.me-sub{font-size:12px;color:var(--text2);margin-top:3px;}
+.stat-row{display:flex;gap:10px;margin:16px 20px 0;}
+.stat{
+  flex:1;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px 0;text-align:center;
+}
+.stat .n{font-size:20px;font-weight:700;}
+.stat .k{font-size:11px;color:var(--text2);margin-top:2px;}
+.badge-strip{
+  margin:12px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:12px 14px;display:flex;align-items:center;gap:10px;
+}
+.badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.b1{background:var(--primary-soft);}
+.b2{background:var(--blue-soft);}
+.b3{background:var(--green-soft);}
+.badge-info{font-size:13px;font-weight:600;}
+.badge-sub{font-size:11px;color:var(--text2);margin-top:1px;}
+.my-review{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);margin:10px 20px 0;padding:12px;}
+.mr-rest{display:flex;align-items:center;gap:10px;}
+.mr-img{width:44px;height:44px;border-radius:var(--r-md);position:relative;}
+.mr-img .emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.mr-name{font-size:14px;font-weight:600;}
+.mr-time{font-size:11px;color:var(--text2);margin-left:auto;}
+.mr-text{font-size:13px;color:#4A443D;line-height:1.6;margin-top:8px;}
+.mr-likes{font-size:11px;color:var(--text2);margin-top:6px;display:flex;align-items:center;gap:4px;}
+.menu-list{margin:14px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;}
+.menu-item{
+  height:50px;display:flex;align-items:center;padding:0 16px;gap:10px;font-size:14px;
+  border-bottom:1px solid var(--line);
+}
+.menu-item:last-child{border-bottom:none;}
+.mi-icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;}
+.mi-arrow{margin-left:auto;color:#C4BDB3;}
+
+/* ===== 登录 ===== */
+.login-wrap{flex:1;display:flex;flex-direction:column;align-items:center;padding:96px 32px 0;}
+.login-logo{
+  width:88px;height:88px;border-radius:26px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;font-size:44px;
+  box-shadow:0 10px 24px rgba(255,90,60,.35);
+}
+.login-title{font-size:26px;font-weight:700;margin-top:20px;}
+.login-sub{font-size:13px;color:var(--text2);margin-top:6px;}
+.login-form{width:100%;margin-top:36px;}
+.login-field{
+  width:100%;height:50px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);display:flex;align-items:center;padding:0 16px;
+  font-size:14px;margin-bottom:12px;gap:10px;
+}
+.login-field .code-btn{
+  margin-left:auto;font-size:13px;color:var(--primary);font-weight:600;flex-shrink:0;
+}
+.login-btn{
+  width:100%;height:50px;border-radius:25px;background:var(--primary);color:#fff;
+  font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  margin-top:8px;box-shadow:0 6px 14px rgba(255,90,60,.35);
+}
+.login-wx{
+  width:100%;height:48px;border-radius:24px;background:var(--card);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;margin-top:14px;
+}
+.login-foot{font-size:11px;color:var(--text2);margin-top:auto;margin-bottom:40px;text-align:center;line-height:1.7;}
+
+/* ===== 链接导入 ===== */
+.link-box{
+  margin:14px 20px 0;background:var(--card);border:1.5px dashed #C9C2B8;
+  border-radius:var(--r-md);padding:12px 14px;position:relative;
+}
+.link-text{font-size:12px;color:var(--text2);line-height:1.7;}
+.link-url{color:var(--blue);}
+.link-badge{
+  position:absolute;top:-9px;left:12px;background:var(--primary);color:#fff;
+  font-size:10px;font-weight:600;border-radius:9px;padding:2px 8px;
+}
+.group-strip{display:flex;align-items:center;gap:6px;margin-top:2px;}
+.gs-avatars{display:flex;}
+.gs-avatars .avatar{width:22px;height:22px;font-size:10px;border:2px solid var(--bg);margin-left:-6px;}
+.gs-avatars .avatar:first-child{margin-left:0;}
+.gs-text{font-size:11px;color:var(--text2);margin-left:4px;}
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <h1>寻味 · 饭店收藏 App 概念图</h1>
+  <p>多用户共创店单 · 高德地图链接一键导入 · 大家一起打分评价 —— 5 张核心页面概念</p>
+</div>
+
+<div class="board">
+
+  <!-- ========== 屏0 登录 ========== -->
+  <div class="shot">
+    <div class="shot-label">⓪ 登录<span>多用户 · 每人一个账号</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="#1B1815"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="#1B1815"/><rect x="9" y="2" width="3" height="9" rx="1" fill="#1B1815"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1B1815"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="#1B1815"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#1B1815"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#1B1815"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#1B1815"/></svg></div></div>
+      <div class="screen">
+        <div class="login-wrap">
+          <div class="login-logo">🍜</div>
+          <div class="login-title">寻味</div>
+          <div class="login-sub">和好友一起攒一份私藏店单</div>
+          <div class="login-form">
+            <div class="login-field">
+              <span style="color:#C4BDB3;">+86</span>
+              <span style="color:#26221E;">138 6666 8888</span>
+              <span class="code-btn">获取验证码</span>
+            </div>
+            <div class="login-field">
+              <span style="color:#C4BDB3;">验证码</span>
+              <span style="color:#26221E;letter-spacing:6px;">6 2 4 8</span>
+            </div>
+            <div class="login-btn">登录 / 注册</div>
+            <div class="login-wx">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#3BA272"><path d="M9.5 4C5.9 4 3 6.5 3 9.6c0 1.8 1 3.4 2.5 4.4l-.6 2 2.2-1.1c.7.2 1.5.3 2.4.3h.4a5 5 0 01-.2-1.5c0-2.9 2.8-5.2 6.2-5.2h.4C15.8 6 12.9 4 9.5 4zM7.3 7.2a.9.9 0 110 1.8.9.9 0 010-1.8zm4.4 0a.9.9 0 110 1.8.9.9 0 010-1.8zM15.5 10c-3 0-5.5 2-5.5 4.5S12.5 19 15.5 19c.7 0 1.4-.1 2-.3l1.8.9-.5-1.7A4.3 4.3 0 0021 14.5c0-2.5-2.5-4.5-5.5-4.5zm-1.7 2.2a.8.8 0 110 1.6.8.8 0 010-1.6zm3.4 0a.8.8 0 110 1.6.8.8 0 010-1.6z"/></svg>
+              微信一键登录
+            </div>
+          </div>
+          <div class="login-foot">登录即代表同意《用户协议》与《隐私政策》<br>没有账号？验证通过后自动注册</div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- ========== 屏1 首页 ========== -->
+  <div class="shot">
+    <div class="shot-label">① 首页<span>收藏列表 · 分类筛选</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="#1B1815"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="#1B1815"/><rect x="9" y="2" width="3" height="9" rx="1" fill="#1B1815"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1B1815"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="#1B1815"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#1B1815"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#1B1815"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#1B1815"/></svg></div></div>
+      <div class="screen">
+        <div class="home-top">
+          <div class="home-title">寻味</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:3px;">你和小锋、阿杰共同维护的店单</div>
+          <div class="searchbar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            搜索店名 / 菜系 / 地址
+          </div>
+          <div class="chips">
+            <div class="chip on">全部 24</div>
+            <div class="chip hot">🔥 想吃 9</div>
+            <div class="chip">去过了 15</div>
+            <div class="chip">川菜</div>
+            <div class="chip">日料</div>
+          </div>
+        </div>
+        <div class="rest-list">
+          <div class="rest-card">
+            <div class="rest-img g1"><div class="emoji">🍲</div></div>
+            <div class="rest-body">
+              <div class="rest-name-row"><div class="rest-name">老谢龙虾·蒜蓉大虾</div><div class="wanna">想吃</div></div>
+              <div class="stars">
+                <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+                <span class="score">4.8</span><span class="price">¥128/人</span>
+              </div>
+              <div class="rest-tags"><span class="ttag">小龙虾</span><span class="ttag">夜宵</span><span class="ttag">朋友聚餐</span></div>
+              <div class="rest-addr">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                蜀山区大学城商业街B座 <span class="dist">2.3km</span>
+              </div>
+            </div>
+          </div>
+          <div class="rest-card">
+            <div class="rest-img g2"><div class="emoji">🍣</div></div>
+            <div class="rest-body">
+              <div class="rest-name-row"><div class="rest-name">鮨心·怀石料理</div></div>
+              <div class="stars">
+                <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+                <span class="score">4.9</span><span class="price">¥368/人</span>
+              </div>
+              <div class="rest-tags"><span class="ttag">日料</span><span class="ttag"> omakase</span><span class="ttag">约会</span></div>
+              <div class="rest-addr">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                政务区银泰城 4F <span class="dist">5.1km</span>
+              </div>
+            </div>
+          </div>
+          <div class="rest-card">
+            <div class="rest-img g3"><div class="emoji">🥘</div></div>
+            <div class="rest-body">
+              <div class="rest-name-row"><div class="rest-name">巷子口家常菜</div></div>
+              <div class="stars">
+                <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+                <span class="score">4.5</span><span class="price">¥56/人</span>
+              </div>
+              <div class="rest-tags"><span class="ttag">徽菜</span><span class="ttag">下饭</span><span class="ttag">性价比</span></div>
+              <div class="rest-addr">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                潜山路与望江西路交口 <span class="dist">800m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tabbar">
+          <div class="tab on">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            首页
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            地图
+          </div>
+          <div class="tab"><div class="tab-add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            我的
+          </div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- ========== 屏2 详情 ========== -->
+  <div class="shot">
+    <div class="shot-label">② 饭店详情<span>高德定位 · 三维评分 · 评价</span></div>
+    <div class="phone">
+      <div class="statusbar" style="position:absolute;top:0;left:0;right:0;color:#fff;"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="#fff"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="#fff"/><rect x="9" y="2" width="3" height="9" rx="1" fill="#fff"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="#fff"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#fff"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#fff"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#fff"/></svg></div></div>
+      <div class="screen">
+        <div class="hero">
+          <div class="ph"></div>
+          <div class="emoji">🍲</div>
+          <div class="backbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></div>
+          <div class="collectbtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="1.5"><path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.1L12 16.9 6.4 20l1.3-6.1L3 9.6l6.3-.7z"/></svg></div>
+        </div>
+        <div class="detail-scroll">
+          <div class="dname">老谢龙虾·蒜蓉大虾</div>
+          <div class="dsub">
+            <span class="dscore">4.8</span>
+            <span class="dprice">¥128/人 · 小龙虾 · 夜宵</span>
+            <span class="dstatus">营业中 17:00-02:00</span>
+          </div>
+          <div class="group-strip" style="margin-top:10px;">
+            <div class="gs-avatars">
+              <div class="avatar" style="background:#E85B3A;">锋</div>
+              <div class="avatar" style="background:#2F6FE4;">杰</div>
+              <div class="avatar" style="background:#3BA272;">主</div>
+            </div>
+            <span class="gs-text">小锋 导入 · 3 人评过分</span>
+          </div>
+          <div class="rate-break">
+            <div class="rb"><div class="k">味道</div><div class="v">4.9 <small>/5</small></div></div>
+            <div class="rb"><div class="k">环境</div><div class="v">4.6 <small>/5</small></div></div>
+            <div class="rb"><div class="k">服务</div><div class="v">4.7 <small>/5</small></div></div>
+          </div>
+          <div class="mapbox">
+            <div class="map-road h1"></div>
+            <div class="map-road h2"></div>
+            <div class="map-road v1"></div>
+            <div class="map-road v2"></div>
+            <div class="map-road river"></div>
+            <div class="pin me"></div>
+            <div class="pin"></div>
+            <div class="map-nav">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/></svg>
+              高德导航
+            </div>
+          </div>
+          <div class="addr-text">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            合肥市蜀山区大学城商业街B座1层 · 距您 2.3km
+          </div>
+          <div class="section-t">简介<span class="more">2026-08-12 收藏</span></div>
+          <div class="intro">藏在大学城的老牌龙虾店，蒜蓉味是招牌，虾个头大、肉质弹。下午五点开门经常排队，建议错峰去。老板人很实在，啤酒第二瓶半价。</div>
+          <div class="section-t">评价 <span class="more">6 条评价 · 全部</span></div>
+          <div class="review">
+            <div class="rv-head">
+              <div class="avatar" style="background:#E85B3A;">锋</div>
+              <div class="rv-name">阿锋</div>
+              <div class="rv-stars">
+                <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+              </div>
+            </div>
+            <div class="rv-text">蒜蓉yyds，一人干了两斤！就是等位等了四十分钟，建议提前取号。</div>
+            <div class="rv-meta"><span>3 天前</span><span>味道 5 · 环境 4 · 服务 4</span></div>
+          </div>
+          <div class="review">
+            <div class="rv-head">
+              <div class="avatar" style="background:#2F6FE4;">杰</div>
+              <div class="rv-name">阿杰</div>
+              <div class="rv-stars">
+                <svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg><svg class="star" viewBox="0 0 24 24" style="opacity:.3"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+              </div>
+            </div>
+            <div class="rv-text">味道没得说，但环境一般，夏天露天位有点热。人均比想象中贵一点。</div>
+            <div class="rv-meta"><span>1 周前</span><span>味道 5 · 环境 3 · 服务 4</span></div>
+          </div>
+        </div>
+        <div class="action-bar">
+          <div class="act-icon">
+            <svg viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="1.5"><path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.1L12 16.9 6.4 20l1.3-6.1L3 9.6l6.3-.7z"/></svg>
+            已收藏
+          </div>
+          <div class="btn-rate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 2l3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>
+            写评价
+          </div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- ========== 屏3 添加 ========== -->
+  <div class="shot">
+    <div class="shot-label">③ 导入饭店<span>粘贴高德分享链接</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="#1B1815"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="#1B1815"/><rect x="9" y="2" width="3" height="9" rx="1" fill="#1B1815"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1B1815"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="#1B1815"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#1B1815"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#1B1815"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#1B1815"/></svg></div></div>
+      <div class="screen">
+        <div class="add-head">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26221E" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>
+          <div class="add-title">导入饭店</div>
+        </div>
+        <div class="link-box">
+          <div class="link-badge">高德分享链接</div>
+          <div class="link-text">【高德地图】老谢龙虾·蒜蓉大虾<br><span class="link-url">https://s.amap.com/8xKf2mG</span></div>
+        </div>
+        <div style="margin:12px 20px 0;font-size:13px;font-weight:600;">识别结果</div>
+        <div class="poi-result">
+          <div class="poi-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+          <div>
+            <div class="poi-name">老谢龙虾·蒜蓉大虾</div>
+            <div class="poi-addr">蜀山区大学城商业街B座1层</div>
+          </div>
+          <div class="poi-dist" style="color:var(--green);font-weight:600;">已识别</div>
+        </div>
+        <div class="form">
+          <div>
+            <div class="f-label">照片<span class="opt">最多 9 张</span></div>
+            <div class="photo-row">
+              <div class="ph-shot g1"><div class="emoji">🍲</div></div>
+              <div class="ph-shot g2"><div class="emoji">🍺</div></div>
+              <div class="ph-add">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                添加
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="f-label">标签<span class="opt">可多选</span></div>
+            <div class="tag-grid">
+              <div class="pick on">想吃</div>
+              <div class="pick">去过了</div>
+              <div class="pick on">夜宵</div>
+              <div class="pick">朋友聚餐</div>
+              <div class="pick">性价比</div>
+              <div class="pick">+ 自定义</div>
+            </div>
+          </div>
+          <div>
+            <div class="f-label">备注<span class="opt">导入时想写就写</span></div>
+            <div class="note-box">周五晚 6 点后人多，<span class="ph2">记得提前取号…</span></div>
+          </div>
+          <div class="btn-save">导入到店单</div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <!-- ========== 屏4 我的 ========== -->
+  <div class="shot">
+    <div class="shot-label">④ 我的<span>统计 · 徽章 · 历史评价</span></div>
+    <div class="phone">
+      <div class="statusbar"><span>9:41</span><div class="icons"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="6" width="3" height="5" rx="1" fill="#1B1815"/><rect x="4.5" y="4" width="3" height="7" rx="1" fill="#1B1815"/><rect x="9" y="2" width="3" height="9" rx="1" fill="#1B1815"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#1B1815"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 9.5L6 7.5a3 3 0 014 0zM3.5 5L2 3.5a8.5 8.5 0 0112 0L12.5 5a6.5 6.5 0 00-9 0z" fill="#1B1815"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" fill="none" stroke="#1B1815"/><rect x="2.5" y="2.5" width="15" height="7" rx="2" fill="#1B1815"/><rect x="23" y="4" width="2" height="4" rx="1" fill="#1B1815"/></svg></div></div>
+      <div class="screen">
+        <div class="me-head">
+          <div class="me-avatar">主</div>
+          <div>
+            <div class="me-name">主人</div>
+            <div class="me-sub">寻味 Lv.3 · 与 2 位好友共藏 24 家店</div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="n">24</div><div class="k">收藏</div></div>
+          <div class="stat"><div class="n">15</div><div class="k">去过</div></div>
+          <div class="stat"><div class="n">32</div><div class="k">评价</div></div>
+          <div class="stat"><div class="n">9</div><div class="k">想吃</div></div>
+        </div>
+        <div class="badge-strip">
+          <div class="badge b1">🔥</div>
+          <div class="badge b2">🦞</div>
+          <div class="badge b3">🍜</div>
+          <div>
+            <div class="badge-info">夜宵猎人 · 徽章 ×3</div>
+            <div class="badge-sub">连续 4 周记录夜宵店铺</div>
+          </div>
+          <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="color:#C4BDB3;"><path d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="section-t" style="margin:16px 20px 0;">我的评价</div>
+        <div class="my-review">
+          <div class="mr-rest">
+            <div class="mr-img g1"><div class="emoji">🍲</div></div>
+            <div class="mr-name">老谢龙虾·蒜蓉大虾</div>
+            <div class="mr-time">3 天前</div>
+          </div>
+          <div class="mr-text">蒜蓉yyds，一人干了两斤！就是等位等了四十分钟，建议提前取号。</div>
+          <div class="mr-likes">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M7 10v11H4a1 1 0 01-1-1v-9a1 1 0 011-1h3zM7 10l4.5-7a2.5 2.5 0 014.4 2L15 10h5a2 2 0 012 2.4l-1.6 7A2 2 0 0118.5 21H7"/></svg>
+            3 人觉得有用
+          </div>
+        </div>
+        <div class="my-review">
+          <div class="mr-rest">
+            <div class="mr-img g2"><div class="emoji">🍣</div></div>
+            <div class="mr-name">鮨心·怀石料理</div>
+            <div class="mr-time">1 周前</div>
+          </div>
+          <div class="mr-text">金枪鱼大腹绝了，师傅现切。预算充足的话直接上 omakase。</div>
+          <div class="mr-likes">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><path d="M7 10v11H4a1 1 0 01-1-1v-9a1 1 0 011-1h3zM7 10l4.5-7a2.5 2.5 0 014.4 2L15 10h5a2 2 0 012 2.4l-1.6 7A2 2 0 0118.5 21H7"/></svg>
+            5 人觉得有用
+          </div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            我的足迹地图
+            <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div class="menu-item">
+            <div class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+            吃饭日历
+            <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+          <div class="menu-item">
+            <div class="mi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8177" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2L14 3h-4l-.5 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12"/></svg></div>
+            设置
+            <svg class="mi-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    this.parentNode.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+    this.classList.add('on');
+  });
+});
+document.querySelectorAll('.pick').forEach(function(p){
+  if(p.textContent.indexOf('自定义')>-1)return;
+  p.addEventListener('click',function(){this.classList.toggle('on');});
+});
+</script>
+</body>
+</html>

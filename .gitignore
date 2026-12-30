@@ -11,3 +11,4 @@ backend/.env
 
 # 工作区数据
 .workbuddy/
+frontend/tsconfig.tsbuildinfo
